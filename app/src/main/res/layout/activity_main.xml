@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="16dp"
+    tools:context=".activity.MainActivity">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true">
+
+            <ImageView
+                android:id="@+id/img_clr"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/outline_clear_24"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                app:tint="@color/red"
+                android:visibility="gone"/>
+
+            <ImageView
+                android:id="@+id/img_like"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/thumb_up"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                app:tint="@color/dark_green" />
+
+            <TextView
+                android:id="@+id/btn_clear"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/clear"
+                android:textColor="@color/white"
+                android:drawablePadding="6dp"
+                android:padding="6dp"
+                android:background="@drawable/green_rectangle"
+                android:layout_marginEnd="6dp"/>
+
+            <TextView
+                android:id="@+id/btn_view_all"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/view_all_pdf"
+                android:textColor="@color/white"
+                android:drawablePadding="6dp"
+                android:padding="6dp"
+                android:background="@drawable/green_rectangle"
+                android:layout_marginEnd="6dp"/>
+
+            <TextView
+                android:id="@+id/bt_select"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/add_pdf"
+                android:textColor="@color/white"
+                android:drawablePadding="6dp"
+                android:padding="6dp"
+                android:background="@drawable/green_rectangle"
+                android:layout_marginEnd="6dp"/>
+
+
+        </LinearLayout>
+
+    </RelativeLayout>
+
+    <com.github.barteksc.pdfviewer.PDFView
+        android:id="@+id/idPDFView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"/>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:listitem="@layout/adapter_pdf"
+        tools:itemCount="5"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        android:orientation="vertical"
+        android:layout_marginTop="6dp"/>
+
+</LinearLayout>

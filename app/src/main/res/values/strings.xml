@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">MultiPDFViewer</string>
+    <string name="add_pdf">Add PDF</string>
+    <string name="view_all_pdf">View All</string>
+    <string name="clear">Clear All</string>
+    <string name="delete">Delete</string>
+    <string name="delete_content">Are you sure want to remove all PDF from app.</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="txt_cancel">Cancel</string>
+</resources>
