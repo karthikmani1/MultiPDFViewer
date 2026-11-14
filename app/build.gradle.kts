@@ -1,18 +1,17 @@
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.jetbrains.kotlin.android)
-    id("kotlin-parcelize")
-    id("kotlin-kapt")
+    //alias(libs.plugins.kotlin.parcelize)
+    alias(libs.plugins.legacy.kapt)
 }
 
 android {
     namespace = "com.skm.multipdfviewer"
-    compileSdk = 34
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.skm.multipdfviewer"
         minSdk = 23
-        targetSdk = 34
+        targetSdk = 37
         versionCode = 1
         versionName = "1.0"
 
@@ -32,12 +31,15 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions {
-        jvmTarget = "17"
-    }
+
     buildFeatures {
         viewBinding = true
         dataBinding = true
+    }
+    packaging {
+        jniLibs {
+            useLegacyPackaging = false
+        }
     }
 }
 
@@ -52,7 +54,7 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
 
-    implementation("com.github.mhiew:android-pdf-viewer:3.2.0-beta.1")
+    implementation(libs.android.pdf.viewer)
     implementation(libs.room.runtime)
     kapt(libs.room.compiler)
     implementation(libs.lifecycle.runtime.ktx) // LifecycleScope
@@ -61,5 +63,6 @@ dependencies {
     implementation(libs.room.ktx)
     //kapt(libs.room.compiler)
     //kapt(libs.room.compile.ktx)
+    //implementation("org.jetbrains.kotlin:kotlin-parcelize-runtime:2.2.10")
 
 }

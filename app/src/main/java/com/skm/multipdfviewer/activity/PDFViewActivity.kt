@@ -15,12 +15,10 @@ import com.skm.multipdfviewer.databinding.ActivityPdfviewBinding
 import com.skm.multipdfviewer.db.AppDatabase
 import com.skm.multipdfviewer.pojo.PDFData
 import com.skm.multipdfviewer.utils.AppUtils
-import com.skm.multipdfviewer.utils.SwipeGesture
 import com.skm.multipdfviewer.utils.shortToast
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.File
 
 class PDFViewActivity : AppCompatActivity() {
 

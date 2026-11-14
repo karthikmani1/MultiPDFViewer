@@ -263,7 +263,7 @@ class MainActivity : BaseActivity(),PDFAdapter.clickInterface {
                     //Log.d("Selected PDF::: ","" + uri)
                     //Log.d("Selected PDF::: ",uri.toString())
 
-                    // ✅ Persist permission (MANDATORY for Android 11+)
+                    // Persist permission (MANDATORY for Android 11+)
                     contentResolver.takePersistableUriPermission(
                         uri,
                         Intent.FLAG_GRANT_READ_URI_PERMISSION
@@ -271,7 +271,7 @@ class MainActivity : BaseActivity(),PDFAdapter.clickInterface {
 
                     val name = getFileName(uri)
 
-                    // ✅ Store URI string — NOT path
+                    // Store URI string — NOT path
                     val pdfData = PDFData(
                         uri.toString(),
                         name = name
