@@ -7,8 +7,12 @@ import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.lifecycle.lifecycleScope
 import com.skm.multipdfviewer.R
 import com.skm.multipdfviewer.databinding.ActivityPdfviewBinding
@@ -20,7 +24,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-class PDFViewActivity : AppCompatActivity() {
+class PDFViewActivity : BaseActivity() {
 
     private lateinit var mBinding: ActivityPdfviewBinding
     private var cPos = 0

@@ -257,27 +257,31 @@ class MainActivity : BaseActivity(),PDFAdapter.clickInterface {
 
             multiplePDF?.let { clipData ->
 
-                for (i in 0 until clipData.itemCount) {
+                try {
+                    for (i in 0 until clipData.itemCount) {
 
-                    val uri = clipData.getItemAt(i).uri
-                    //Log.d("Selected PDF::: ","" + uri)
-                    //Log.d("Selected PDF::: ",uri.toString())
+                        val uri = clipData.getItemAt(i).uri
+                        //Log.d("Selected PDF::: ","" + uri)
+                        //Log.d("Selected PDF::: ",uri.toString())
 
-                    // Persist permission (MANDATORY for Android 11+)
-                    contentResolver.takePersistableUriPermission(
-                        uri,
-                        Intent.FLAG_GRANT_READ_URI_PERMISSION
-                    )
+                        // Persist permission (MANDATORY for Android 11+)
+                        contentResolver.takePersistableUriPermission(
+                            uri,
+                            Intent.FLAG_GRANT_READ_URI_PERMISSION
+                        )
 
-                    val name = getFileName(uri)
+                        val name = getFileName(uri)
 
-                    // Store URI string — NOT path
-                    val pdfData = PDFData(
-                        uri.toString(),
-                        name = name
-                    )
+                        // Store URI string — NOT path
+                        val pdfData = PDFData(
+                            uri.toString(),
+                            name = name
+                        )
 
-                    pdfList.add(pdfData)
+                        pdfList.add(pdfData)
+                    }
+                }catch (e: Exception){
+                    Log.d(TAG, "getDataFromStorage: "+e.message)
                 }
 
                 withContext(Dispatchers.Main) {
@@ -453,7 +457,7 @@ class MainActivity : BaseActivity(),PDFAdapter.clickInterface {
     private fun selectPDF() {
         // Initialize intent
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        //if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
                 addCategory(Intent.CATEGORY_OPENABLE)
                 type = "application/pdf"
@@ -466,13 +470,13 @@ class MainActivity : BaseActivity(),PDFAdapter.clickInterface {
 
             pdfPickerLauncher?.launch(intent)
 
-        }else {
+        /*}else {
             val intent = Intent(Intent.ACTION_GET_CONTENT)
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
             intent.setType("application/pdf")
             pdfPickerLauncher?.launch(intent)
-        }
+        }*/
 
     }
 
@@ -591,10 +595,6 @@ class MainActivity : BaseActivity(),PDFAdapter.clickInterface {
     companion object {
         private const val TAG = "PDFPROCESS"
         var mPDFList = ArrayList<PDFData>()
-    }
-
-    private fun openPdfPicker() {
-        //pdfPickerLauncher?.launch(arrayOf("application/pdf"))
     }
 
 }
