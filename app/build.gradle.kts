@@ -45,6 +45,7 @@ android {
 
 dependencies {
 
+    implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
@@ -64,5 +65,8 @@ dependencies {
     //kapt(libs.room.compiler)
     //kapt(libs.room.compile.ktx)
     //implementation("org.jetbrains.kotlin:kotlin-parcelize-runtime:2.2.10")
+
+    implementation(libs.androidx.navigation.fragment.ktx)
+    implementation(libs.androidx.navigation.ui.ktx)
 
 }

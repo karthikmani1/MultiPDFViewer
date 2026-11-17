@@ -1,15 +1,19 @@
 package com.skm.multipdfviewer.activity
 
 
+import android.graphics.Color
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.activity.SystemBarStyle
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.enableEdgeToEdge
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.core.view.updatePadding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.skm.multipdfviewer.R
@@ -21,8 +25,14 @@ open class BaseActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        val barColor = ContextCompat.getColor(this, R.color.background)
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.light(barColor, barColor)
+        )
         setContentView(R.layout.activity_base)
+
+        window.statusBarColor = ContextCompat.getColor(this, R.color.background)
+
     }
 
     override fun onPostCreate(savedInstanceState: Bundle?) {

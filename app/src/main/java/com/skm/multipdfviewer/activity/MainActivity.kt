@@ -19,6 +19,7 @@ import androidx.activity.result.ActivityResult
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import com.skm.multipdfviewer.R
 import com.skm.multipdfviewer.adapter.PDFAdapter
@@ -50,7 +51,6 @@ class MainActivity : BaseActivity(),PDFAdapter.clickInterface {
         binding = ActivityMainBinding.inflate(layoutInflater)
 
         setContentView(binding.root)
-
         mContext = this@MainActivity
 
         pdfPickerLauncher = registerForActivityResult<Intent, ActivityResult>(

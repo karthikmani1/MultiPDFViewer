@@ -4,4 +4,9 @@
     <color name="white">#FFFFFFFF</color>
     <color name="red">#D3483D</color>
     <color name="dark_green">#FF018786</color>
+
+    <!-- Violet Theme -->
+    <color name="primary">#5425D6</color>
+    <color name="background">#ded0fc</color>
+
 </resources>
