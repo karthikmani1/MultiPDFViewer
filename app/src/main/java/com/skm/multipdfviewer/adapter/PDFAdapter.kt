@@ -14,7 +14,7 @@ import com.skm.multipdfviewer.databinding.AdapterPdfBinding
 import com.skm.multipdfviewer.pojo.PDFData
 import com.skm.multipdfviewer.utils.AppUtils
 
-class PDFAdapter(val mContext: Context,val mPDFList: ArrayList<PDFData>,
+class PDFAdapter(val mContext: Context,val mPDFList: List<PDFData>,
                  val cInterface:clickInterface,val type:String)
     : RecyclerView.Adapter<PDFAdapter.PDFViewHolder>(){
 

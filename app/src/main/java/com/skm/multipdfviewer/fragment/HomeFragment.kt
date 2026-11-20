@@ -1,14 +1,35 @@
 package com.skm.multipdfviewer.fragment
 
 import android.os.Bundle
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import com.skm.multipdfviewer.R
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import com.skm.multipdfviewer.activity.MainActivity
+import com.skm.multipdfviewer.activity.NewMainActivity.Companion.mPDFList
+import com.skm.multipdfviewer.adapter.PDFAdapter
+import com.skm.multipdfviewer.databinding.FragmentHomeBinding
+import com.skm.multipdfviewer.db.AppDatabase
+import com.skm.multipdfviewer.pojo.PDFData
+import com.skm.multipdfviewer.utils.AppUtils
+import com.skm.multipdfviewer.utils.callPDFView
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 
-class HomeFragment : Fragment() {
+class HomeFragment : Fragment(),PDFAdapter.clickInterface {
+
+    val TAG = "HomeFragment"
+    val dataBase by lazy { AppDatabase.getDatabase(requireContext()).mDataBaseDao() }
+
+    private lateinit var mAdapter: PDFAdapter
+    private lateinit var binding: FragmentHomeBinding
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -18,9 +39,77 @@ class HomeFragment : Fragment() {
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
+        binding = FragmentHomeBinding.inflate(layoutInflater,container,false)
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_home, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        observePDFs()
+    }
+
+    private fun observePDFs() {
+
+        viewLifecycleOwner.lifecycleScope.launch {
+
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+
+                dataBase.getAllFile().collect { pdfList ->
+                    // Update RecyclerView data
+                    callAdapter(pdfList)
+                }
+            }
+
+        }
+    }
+
+    private fun callAdapter(pdfList: List<PDFData>) {
+        Log.d(TAG," " +pdfList.size)
+
+        if (pdfList!=null && pdfList.isNotEmpty()) {
+            mPDFList = ArrayList()
+            mPDFList = pdfList.toCollection(ArrayList())
+
+            if (::mAdapter.isInitialized) {
+                mAdapter.notifyDataSetChanged()
+            }else {
+                mAdapter = PDFAdapter(requireContext(),
+                    mPDFList,this, AppUtils.ALL)
+                binding.recyclerView.adapter = mAdapter
+            }
+
+        }
+
+    }
+
+    override fun clickEvent(position: Int) {
+        try {
+            callPDFView(position)
+        }catch (e:Exception){
+            e.printStackTrace()
+        }
+    }
+
+    override fun deleteItem(position: Int, id: Long) {
+        lifecycleScope.launch(Dispatchers.IO) {
+            try {
+                dataBase.deleteRow(id)
+                mPDFList.removeAt(position)
+                withContext(Dispatchers.Main) {
+                    if (::mAdapter.isInitialized) {
+                        mAdapter.notifyDataSetChanged()
+                    }
+                }
+            }catch (e:Exception){
+                e.printStackTrace()
+            }
+        }
+    }
+
+    override fun setCallDone(position: Int, id: Long, value: Int) {
+
     }
 
 }

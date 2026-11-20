@@ -3,7 +3,17 @@
 
     <item
         android:id="@+id/homeFragment"
-        android:icon="@drawable/bottom_home"
+        android:icon="@drawable/home"
         android:title="@string/home"/>
+
+    <item
+        android:id="@+id/placeholder"
+        android:enabled="false"
+        android:title="" />
+
+    <item
+        android:id="@+id/favFragment"
+        android:icon="@drawable/fav"
+        android:title="@string/fav"/>
 
 </menu>

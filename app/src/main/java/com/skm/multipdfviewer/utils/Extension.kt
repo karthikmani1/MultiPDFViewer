@@ -45,6 +45,12 @@ fun Activity.callPDFView(pos:Int) {
     startActivity(intent)
 }
 
+fun Fragment.callPDFView(pos:Int) {
+    val intent = Intent(requireContext(), PDFViewActivity::class.java)
+    intent.putExtra(AppUtils.POSITION,pos)
+    startActivity(intent)
+}
+
 fun Activity.callPDFView() {
     val intent = Intent(this, PDFViewActivity::class.java)
     //intent.putExtra(AppUtils.DATA,data)

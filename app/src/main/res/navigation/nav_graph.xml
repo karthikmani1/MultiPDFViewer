@@ -12,5 +12,13 @@
 
     </fragment>
 
+    <fragment
+        android:id="@+id/favFragment"
+        android:name="com.skm.multipdfviewer.fragment.FavouriteFragment"
+        android:label="Favourite"
+        tools:layout="@layout/fragment_favourite" >
+
+    </fragment>
+
 
 </navigation>

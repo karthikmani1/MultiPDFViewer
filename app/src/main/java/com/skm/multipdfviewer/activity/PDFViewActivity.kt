@@ -29,7 +29,6 @@ class PDFViewActivity : BaseActivity() {
     private lateinit var mBinding: ActivityPdfviewBinding
     private var cPos = 0
     private var mPDFList: ArrayList<PDFData>? = null
-    private var pdfData: PDFData? = null
     private lateinit var context: Context
     val dataBase by lazy { AppDatabase.getDatabase(this).mDataBaseDao() }
 
@@ -43,14 +42,9 @@ class PDFViewActivity : BaseActivity() {
         try {
 
             if (intent!=null) {
-                //pdfData = intent.getParcelableExtra(AppUtils.DATA) as? PDFData
-                //mPDFList = intent.getParcelableArrayListExtra(AppUtils.LISTDATA)
                 cPos = intent.getIntExtra(AppUtils.POSITION,0)
 
-                //Log.d("Intent",""+mPDFList?.size)
-                //Log.d("Intent",""+pdfData.toString())
-
-                MainActivity.mPDFList.let {
+                NewMainActivity.mPDFList.let {
                     if(it.size>0) {
                         mBinding.imgLay.visibility = View.VISIBLE
                     }
@@ -69,13 +63,10 @@ class PDFViewActivity : BaseActivity() {
         mBinding.txtPre.setOnClickListener {
             callPrevious()
         }
-        mPDFList = MainActivity.mPDFList
-        Log.d("ListSize "," " +MainActivity.mPDFList.size)
+        mPDFList = NewMainActivity.mPDFList
+        Log.d("ListSize "," " +NewMainActivity.mPDFList.size)
 
         setPdfData()
-        setSwipeGesture()
-
-        //mBinding.idPDFView.fromBytes("[B@304e159".toByteArray()).load()
 
         mBinding.imgLike.setOnClickListener {
             updateFav(1)
@@ -91,7 +82,7 @@ class PDFViewActivity : BaseActivity() {
         //try {
             lifecycleScope.launch(Dispatchers.IO) {
                 dataBase.updateFav(fav,mPDFList!![cPos].id)
-                MainActivity.mPDFList[cPos].like = fav
+                NewMainActivity.mPDFList[cPos].like = fav
                 withContext(Dispatchers.Main){
                     when(fav) {
                         1 -> {
@@ -146,23 +137,6 @@ class PDFViewActivity : BaseActivity() {
         }
     }
 
-    @SuppressLint("ClickableViewAccessibility")
-    private fun setSwipeGesture() {
-
-        /*mBinding.idPDFView.setOnTouchListener(object : SwipeGesture(context) {
-            override fun onSwipeLeft() {
-                super.onSwipeLeft()
-                callPrevious()
-            }
-
-            override fun onSwipeRight() {
-                super.onSwipeRight()
-                callNext()
-            }
-        })*/
-
-    }
-
     private fun setPdfData() {
 
         try{
@@ -189,57 +163,6 @@ class PDFViewActivity : BaseActivity() {
         }catch (e: Exception){
             e.printStackTrace()
         }
-
-        /*try{
-            mPDFList?.let {
-                //try{
-                it[cPos].sUri?.let { uri ->
-                    Log.d("String","Done "+uri)
-
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                        //val str = uri.split("raw:")[1]
-                        //Log.d("String","Done "+str)
-
-                        //mBinding.idPDFView.fromFile(File(str)).load()
-
-                        val uri = Uri.parse(it[cPos].sUri)
-
-                        mBinding.idPDFView
-                            .fromUri(uri)
-                            .load()
-
-                    }else {
-                        mBinding.idPDFView.fromFile(File(uri)).load()
-                    }
-
-                    checkFav(it[cPos].like)
-
-                    //mBinding.idPDFView.fromUri(AppUtils.convertUriFromStr(uri)).load()
-                } //?: mBinding.idPDFView.fromUri(AppUtils.convertUriFromStr(it[cPos].sUri!!)).load()
-                *//* }catch (e:Exception){
-                     Log.d("String err",e.message.toString())
-                     e.printStackTrace()
-                 }*//*
-
-                mBinding.txt.text = it[cPos].name
-
-            }
-        }catch (e: Exception){
-            e.printStackTrace()
-        }*/
-
-        /*pdfData?.let {
-            try {
-                it.pdfBArr?.let { uri ->
-                    Log.d("String ","Done "+uri)
-                    mBinding.idPDFView.fromBytes(uri).load()
-                    //mBinding.idPDFView.fromUri(AppUtils.convertUriFromStr(uri)).load()
-                }// ?: mBinding.idPDFView.fromUri(it.uri).load()
-            }catch (e:Exception){
-                Log.d("String err ",e.message.toString())
-                e.printStackTrace()
-            }
-        }*/
 
     }
 

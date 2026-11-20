@@ -13,11 +13,11 @@ interface DatabaseDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertFiles(pdfData: ArrayList<PDFData>):List<Long>
 
-    @Insert(onConflict = OnConflictStrategy.IGNORE)
-    suspend fun insertFiles(pdfData:PDFData):Long
+    @Query("SELECT * FROM pdf_table")
+    fun getAllFiles(): List<PDFData>
 
     @Query("SELECT * FROM pdf_table")
-    fun getAllFiles(): List<PDFData>//Flow<List<PDFData>>
+    fun getAllFile(): Flow<List<PDFData>>
 
     @Query("UPDATE pdf_table SET fav = :fav WHERE id LIKE :id")
     suspend fun updateFav(fav: Int, id: Long)
