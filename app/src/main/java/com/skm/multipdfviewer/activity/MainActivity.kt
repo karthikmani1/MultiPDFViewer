@@ -1,3 +1,4 @@
+/*
 package com.skm.multipdfviewer.activity
 
 import android.app.Dialog
@@ -84,11 +85,13 @@ class MainActivity : BaseActivity(),PDFAdapter.clickInterface {
                             path = pdfUri.toString()
                         }
 
-                        /*b1?.let {
+                        */
+/*b1?.let {
                             for (i in it.indices) {
                                 Log.d("NEW BYTE ARR","" +it[i].toString())
                             }
-                        }*/
+                        }*//*
+
 
                         val pdfData = PDFData(path, pdfName)
                         //val pdfData = PDFData(pdfUri.toString(), pdfName,pdfByteArr)
@@ -101,7 +104,8 @@ class MainActivity : BaseActivity(),PDFAdapter.clickInterface {
 
                         getDataFromStorage(multiplePDF)
 
-                        /*lifecycleScope.launch(Dispatchers.IO) {
+                        */
+/*lifecycleScope.launch(Dispatchers.IO) {
                             if (multiplePDF != null) {
                                 for (i in 0 until multiplePDF.itemCount) {
 
@@ -121,7 +125,8 @@ class MainActivity : BaseActivity(),PDFAdapter.clickInterface {
                                 }
                                 setDataInTable(pdfList)
                             }
-                        }*/
+                        }*//*
+
                     }
 
                 }
@@ -199,7 +204,8 @@ class MainActivity : BaseActivity(),PDFAdapter.clickInterface {
         binding.imgClr.visibility = view
     }
 
-    /*private fun getDataFromStorage(multiplePDF: ClipData?) {
+    */
+/*private fun getDataFromStorage(multiplePDF: ClipData?) {
         val pdfList = ArrayList<PDFData>()
         lifecycleScope.launch(Dispatchers.IO) {
 
@@ -233,9 +239,13 @@ class MainActivity : BaseActivity(),PDFAdapter.clickInterface {
 
                         val pdfData = PDFData(path, name)
                         pdfList.add(pdfData)
-                    *//*}catch (e:Exception){
+                    *//*
+*/
+/*}catch (e:Exception){
                         e.printStackTrace()
                     }*//*
+*/
+/*
 
                 }
 
@@ -243,7 +253,8 @@ class MainActivity : BaseActivity(),PDFAdapter.clickInterface {
             }
         }
 
-    }*/
+    }*//*
+
 
     private fun getDataFromStorage(multiplePDF: ClipData?) {
 
@@ -379,9 +390,11 @@ class MainActivity : BaseActivity(),PDFAdapter.clickInterface {
                     else -> {
                         val list = dataBase.getAllFiles()
                         showResult(list,type)
-                        /*dataBase.getAllFiles().collect {
+                        */
+/*dataBase.getAllFiles().collect {
                             showResult(it,type)
-                        }*/
+                        }*//*
+
                     }
                 }
 
@@ -470,13 +483,15 @@ class MainActivity : BaseActivity(),PDFAdapter.clickInterface {
 
             pdfPickerLauncher?.launch(intent)
 
-        /*}else {
+        */
+/*}else {
             val intent = Intent(Intent.ACTION_GET_CONTENT)
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
             intent.setType("application/pdf")
             pdfPickerLauncher?.launch(intent)
-        }*/
+        }*//*
+
 
     }
 
@@ -597,4 +612,4 @@ class MainActivity : BaseActivity(),PDFAdapter.clickInterface {
         var mPDFList = ArrayList<PDFData>()
     }
 
-}
+}*/

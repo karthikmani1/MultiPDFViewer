@@ -9,7 +9,8 @@ import android.view.ViewGroup
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.skm.multipdfviewer.activity.MainActivity
+import androidx.recyclerview.widget.*
+import com.skm.multipdfviewer.R
 import com.skm.multipdfviewer.activity.NewMainActivity.Companion.mPDFList
 import com.skm.multipdfviewer.adapter.PDFAdapter
 import com.skm.multipdfviewer.databinding.FragmentHomeBinding
@@ -42,20 +43,42 @@ class HomeFragment : Fragment(),PDFAdapter.clickInterface {
     ): View {
         binding = FragmentHomeBinding.inflate(layoutInflater,container,false)
         // Inflate the layout for this fragment
+
+        binding.viewToggle.setOnCheckedChangeListener { _, checkedId ->
+            when (checkedId) {
+                R.id.btnGrid -> {
+                    // Switch to Grid view
+                    mAdapter.isGridView = true
+                    binding.recyclerView.layoutManager = GridLayoutManager(requireContext(), 2)
+                }
+                R.id.btnList -> {
+                    // Switch to List view
+                    Log.d(TAG, "onCreateView: Btnlist")
+                    mAdapter.isGridView = false
+                    binding.recyclerView.layoutManager = LinearLayoutManager(requireContext())
+                }
+            }
+        }
+
+
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        Log.d(TAG, "onViewCreated: ")
+
+        mAdapter = PDFAdapter(requireContext(), this,
+            AppUtils.ALL)
+        binding.recyclerView.adapter = mAdapter
+
         observePDFs()
     }
 
     private fun observePDFs() {
-
         viewLifecycleOwner.lifecycleScope.launch {
 
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-
                 dataBase.getAllFile().collect { pdfList ->
                     // Update RecyclerView data
                     callAdapter(pdfList)
@@ -69,17 +92,15 @@ class HomeFragment : Fragment(),PDFAdapter.clickInterface {
         Log.d(TAG," " +pdfList.size)
 
         if (pdfList!=null && pdfList.isNotEmpty()) {
-            mPDFList = ArrayList()
-            mPDFList = pdfList.toCollection(ArrayList())
+            mPDFList.clear()
+            mPDFList.addAll(pdfList)
+            //mPDFList = ArrayList()
+            //mPDFList = pdfList.toCollection(ArrayList())
 
-            if (::mAdapter.isInitialized) {
-                mAdapter.notifyDataSetChanged()
-            }else {
-                mAdapter = PDFAdapter(requireContext(),
-                    mPDFList,this, AppUtils.ALL)
-                binding.recyclerView.adapter = mAdapter
-            }
-
+            mAdapter.submitList(
+                pdfList.map { it.copy() }
+            )
+            //binding.recyclerView.adapter = mAdapter
         }
 
     }
@@ -106,10 +127,6 @@ class HomeFragment : Fragment(),PDFAdapter.clickInterface {
                 e.printStackTrace()
             }
         }
-    }
-
-    override fun setCallDone(position: Int, id: Long, value: Int) {
-
     }
 
 }

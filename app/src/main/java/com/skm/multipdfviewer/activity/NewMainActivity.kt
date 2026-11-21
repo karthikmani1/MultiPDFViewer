@@ -105,6 +105,9 @@ class NewMainActivity : BaseActivity() {
                         val pdfName = pdfUri.let { getFileName(it) }
                         Log.d(TAG, pdfUri.toString())
 
+                        val fileSize = getFileSize(pdfUri)
+                        Log.d(TAG, "PDF Size: $fileSize bytes")
+
                         var path: String? = ""
                         if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.Q) {
                             path = pdfUri.path;
@@ -114,7 +117,7 @@ class NewMainActivity : BaseActivity() {
                             path = pdfUri.toString()
                         }
 
-                        val pdfData = PDFData(path, pdfName)
+                        val pdfData = PDFData(path, pdfName,size = fileSize)
                         pdfList.add(pdfData)
 
                         setDataInTable(pdfList)
@@ -155,21 +158,23 @@ class NewMainActivity : BaseActivity() {
     }
 
     private fun setDataInTable(pdfList: ArrayList<PDFData>) {
-        lifecycleScope.launch(Dispatchers.IO) {
-            if (pdfList.isNotEmpty()){
-                try {
-                    val res = dataBase.insertFiles(pdfList)
-                    if (res!=null && res.isNotEmpty()) {
-                        withContext(Dispatchers.Main) {
-                            dismissProgressDialog()
-                        }
-                    }
-                }catch (e:Exception){
-                    withContext(Dispatchers.Main) {
-                        dismissProgressDialog()
-                    }
-                    e.printStackTrace()
+
+        if (pdfList.isEmpty()) return
+
+        lifecycleScope.launch {
+
+            try {
+
+                withContext(Dispatchers.IO) {
+                    dataBase.insertFiles(pdfList)
                 }
+
+                dismissProgressDialog()
+
+            } catch (e: Exception) {
+
+                dismissProgressDialog()
+                Log.e(TAG, "Insert error", e)
             }
         }
     }
@@ -243,7 +248,11 @@ class NewMainActivity : BaseActivity() {
                         )
 
                         val name = getFileName(uri)
-                        val pdfData = PDFData(uri.toString(), name = name)
+                        val fileSize = getFileSize(uri)
+                        Log.d(TAG, "PDF Sizes: $fileSize bytes")
+
+                        val pdfData = PDFData(uri.toString(), name = name,
+                            size = fileSize)
                         pdfList.add(pdfData)
                     }
                 }catch (e: Exception){
@@ -255,6 +264,29 @@ class NewMainActivity : BaseActivity() {
                 }
             }
         }
+    }
+
+    private fun getFileSize(uri: Uri): Long {
+        var fileSize = 0L
+
+        contentResolver.query(
+            uri,
+            arrayOf(OpenableColumns.SIZE),
+            null,
+            null,
+            null
+        )?.use { cursor ->
+
+            if (cursor.moveToFirst()) {
+                val sizeIndex = cursor.getColumnIndex(OpenableColumns.SIZE)
+
+                if (sizeIndex != -1 && !cursor.isNull(sizeIndex)) {
+                    fileSize = cursor.getLong(sizeIndex)
+                }
+            }
+        }
+
+        return fileSize
     }
 
     companion object {

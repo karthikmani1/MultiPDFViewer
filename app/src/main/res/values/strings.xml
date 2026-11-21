@@ -12,4 +12,7 @@
     <string name="fav">Favourite</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="pdf_manager">PDF Manager</string>
+    <string name="search_pdf">Search PDFs...</string>
+
 </resources>

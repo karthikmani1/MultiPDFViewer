@@ -47,6 +47,8 @@ class PDFViewActivity : BaseActivity() {
                 NewMainActivity.mPDFList.let {
                     if(it.size>0) {
                         mBinding.imgLay.visibility = View.VISIBLE
+                        mBinding.txtTotal.text = it.size.toString()
+                        updatePosition()
                     }
                 }
             }
@@ -76,6 +78,21 @@ class PDFViewActivity : BaseActivity() {
             updateFav(2)
         }
 
+        mBinding.imgBack.setOnClickListener {
+            finish()
+        }
+
+        mBinding.imgLike.setOnClickListener {
+            mBinding.imgLike.isSelected = !mBinding.imgLike.isSelected
+
+            if (mBinding.imgLike.isSelected) {
+                updateFav(1)
+            }else {
+                updateFav(2)
+            }
+        }
+
+
     }
 
     private fun updateFav(fav: Int) {
@@ -100,11 +117,13 @@ class PDFViewActivity : BaseActivity() {
     }
 
     private fun dislike() {
+        mBinding.imgLike.isSelected = false
         mBinding.imgLike.setColorFilter(ContextCompat.getColor(context, R.color.white), android.graphics.PorterDuff.Mode.MULTIPLY)
         mBinding.imgDisLike.setColorFilter(ContextCompat.getColor(context, R.color.red), android.graphics.PorterDuff.Mode.MULTIPLY)
     }
 
     private fun like() {
+        mBinding.imgLike.isSelected = true
         mBinding.imgLike.setColorFilter(ContextCompat.getColor(context, R.color.dark_green), android.graphics.PorterDuff.Mode.MULTIPLY)
         mBinding.imgDisLike.setColorFilter(ContextCompat.getColor(context, R.color.white), android.graphics.PorterDuff.Mode.MULTIPLY)
     }
@@ -113,6 +132,7 @@ class PDFViewActivity : BaseActivity() {
         try {
             if(cPos>0){
                 cPos--
+                updatePosition()
                 setPdfData()
             }else {
                 shortToast("No Previous PDF")
@@ -127,6 +147,7 @@ class PDFViewActivity : BaseActivity() {
         try {
             if(cPos<mPDFList!!.size-1){
                 cPos++
+                updatePosition()
                 setPdfData()
             }else {
                 shortToast("No Next PDF")
@@ -175,11 +196,17 @@ class PDFViewActivity : BaseActivity() {
                 dislike()
             }
             else -> {
-                mBinding.imgLike.setColorFilter(ContextCompat.getColor(context, R.color.white), android.graphics.PorterDuff.Mode.MULTIPLY)
-                mBinding.imgDisLike.setColorFilter(ContextCompat.getColor(context, R.color.white), android.graphics.PorterDuff.Mode.MULTIPLY)
+                mBinding.imgLike.isSelected = false
+                //mBinding.imgLike.setColorFilter(ContextCompat.getColor(context, R.color.white), android.graphics.PorterDuff.Mode.MULTIPLY)
+                //mBinding.imgDisLike.setColorFilter(ContextCompat.getColor(context, R.color.white), android.graphics.PorterDuff.Mode.MULTIPLY)
             }
 
         }
+    }
+
+    fun updatePosition(){
+        var pos = cPos
+        mBinding.txtPos.text = (pos+1).toString()
     }
 
 }

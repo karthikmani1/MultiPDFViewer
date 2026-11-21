@@ -1,18 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:layout_height="match_parent">
 
     <RelativeLayout
         android:id="@+id/img_lay"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="end"
-        android:background="#FFBB86FC">
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="4dp">
+
+        <ImageView
+            android:id="@+id/img_back"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_back"
+            android:background="@drawable/blue_circle"
+            app:tint="@color/white" />
 
         <TextView
             android:id="@+id/txt"
@@ -22,45 +30,33 @@
             android:textColor="@color/black"
             android:layout_marginStart="8dp"
             android:layout_centerVertical="true"
-            android:layout_alignParentStart="true"
+            android:layout_toEndOf="@+id/img_back"
             android:layout_toStartOf="@+id/img_like"
-            android:textSize="15dp"/>
+            android:textSize="13dp"
+            android:maxLines="1"
+            android:ellipsize="end"/>
 
         <ImageView
             android:id="@+id/img_like"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:src="@drawable/thumb_up"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:src="@drawable/ic_heart_selector"
             android:layout_marginStart="8dp"
             android:layout_marginEnd="8dp"
-            android:layout_toStartOf="@+id/img_dis_like"
-            android:layout_centerVertical="true"/>
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true" />
 
         <ImageView
             android:id="@+id/img_dis_like"
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:src="@drawable/thumb_down"
-            android:layout_toStartOf="@+id/txt_pre"
             android:layout_marginStart="8dp"
             android:layout_marginEnd="8dp"
-            android:layout_centerVertical="true"/>
+            android:layout_centerVertical="true"
+            android:visibility="gone"/>
 
-        <ImageView
-            android:id="@+id/txt_nxt"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:src="@drawable/round_arrow_forward_24"
-            android:layout_alignParentEnd="true"
-            android:layout_marginStart="8dp"/>
 
-        <ImageView
-            android:id="@+id/txt_pre"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:src="@drawable/round_arrow_back_24"
-            android:layout_toStartOf="@+id/txt_nxt"
-            android:layout_marginEnd="8dp"/>
 
     </RelativeLayout>
 
@@ -68,6 +64,72 @@
         android:id="@+id/idPDFView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginTop="2dp"/>
+        android:layout_marginTop="2dp"
+        android:layout_below="@+id/img_lay"
+        android:layout_above="@+id/bottom_lay"/>
 
-</LinearLayout>
+    <LinearLayout
+        android:id="@+id/bottom_lay"
+        android:layout_width="wrap_content"
+        android:layout_height="50dp"
+        android:orientation="horizontal"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="12dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_search_pill">
+
+        <ImageView
+            android:id="@+id/txt_pre"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/round_arrow_back_24"
+            android:background="@drawable/blue_circle"
+            android:layout_marginEnd="8dp"
+            app:tint="@color/white" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:id="@+id/txt_pos"
+            android:text="1"
+            android:textColor="@color/black"
+            android:textStyle="bold"
+            android:textSize="18sp"
+            android:layout_marginStart="12dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:text="/"
+            android:textColor="@color/black"
+            android:textSize="18sp"
+            android:layout_marginStart="4dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:id="@+id/txt_total"
+            android:text="1"
+            android:textColor="@color/black"
+            android:textStyle="bold"
+            android:textSize="18sp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="12dp"/>
+
+        <ImageView
+            android:id="@+id/txt_nxt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/round_arrow_forward_24"
+            android:layout_marginStart="8dp"
+            app:tint="@color/white"
+            android:background="@drawable/blue_circle"/>
+
+
+    </LinearLayout>
+
+</RelativeLayout>

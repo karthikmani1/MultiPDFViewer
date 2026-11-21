@@ -19,5 +19,7 @@ data class PDFData(
     @ColumnInfo(name = "selected")
     var selected: Int? = 0,
     @PrimaryKey(autoGenerate = true)
-    var id: Long = 0
+    var id: Long = 0,
+    @ColumnInfo(name = "size")
+    var size: Long = 0
 )

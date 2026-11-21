@@ -8,6 +8,7 @@ import android.net.Uri
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.io.InputStream
+import java.util.Locale
 
 
 object AppUtils {
@@ -57,5 +58,18 @@ object AppUtils {
     fun readBytes(context: Context, uri: Uri): ByteArray? =
         context.contentResolver.openInputStream(uri)?.buffered()?.use { it.readBytes() }
 
+    fun formatFileSize(size: Long): String {
+        return when {
+            size < 1024 -> "$size B"
+            size < 1024 * 1024 ->
+                String.format(Locale.US, "%.2f KB", size / 1024.0)
+            else ->
+                String.format(
+                    Locale.US,
+                    "%.2f MB",
+                    size / (1024.0 * 1024.0)
+                )
+        }
+    }
 
 }

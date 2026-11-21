@@ -1,14 +1,161 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".fragment.FavouriteFragment">
+    android:orientation="vertical"
+    android:gravity="center">
 
-    <!-- TODO: Update blank fragment layout -->
-    <TextView
+    <!-- Rounded Search Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/bg_search_pill"
+        android:elevation="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp">
+
+        <ImageView
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:contentDescription="Search"
+            android:src="@drawable/search"
+            app:tint="#475569" />
+
+        <EditText
+            android:id="@+id/etSearchPdf"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginHorizontal="10dp"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:hint="@string/search_pdf"
+            android:imeOptions="actionSearch"
+            android:inputType="text"
+            android:maxLines="1"
+            android:textColor="@color/black"
+            android:textColorHint="#64748B"
+            android:textSize="15sp" />
+
+        <ImageView
+            android:id="@+id/btnClearSearch"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:src="@drawable/outline_clear_24"
+            />
+    </LinearLayout>
+
+    <RelativeLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="12dp">
+
+        <RadioGroup
+            android:id="@+id/viewToggle"
+            android:layout_width="wrap_content"
+            android:layout_height="42dp"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:padding="4dp"
+            android:layout_alignParentEnd="true"
+            android:checkedButton="@id/btnList"
+            android:background="@drawable/bg_view_toggle">
+
+            <RadioButton
+                android:id="@+id/btnList"
+                android:layout_width="38dp"
+                android:layout_height="36dp"
+                android:button="@null"
+                android:background="@drawable/bg_toggle_item"
+                android:drawableTop="@drawable/list"
+                android:drawableTint="@color/tint_toggle_item"
+                android:padding="6dp"
+                android:contentDescription="List view" />
+
+            <RadioButton
+                android:id="@+id/btnGrid"
+                android:layout_width="38dp"
+                android:layout_height="36dp"
+                android:button="@null"
+                android:background="@drawable/bg_toggle_item"
+                android:drawableTop="@drawable/grid"
+                android:drawableTint="@color/tint_toggle_item"
+                android:padding="6dp"
+                android:contentDescription="Grid view" />
+
+        </RadioGroup>
+
+
+    </RelativeLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:text="@string/hello_blank_fragment" />
+        tools:listitem="@layout/adapter_pdf"
+        tools:itemCount="5"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        android:orientation="vertical"
+        android:layout_marginTop="6dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:visibility="gone"/>
 
-</FrameLayout>
+    <LinearLayout
+        android:id="@+id/emptyFavLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_centerInParent="true"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp">
+
+        <!-- Circular Soft Badge with Heart Icon -->
+        <FrameLayout
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:background="@drawable/bg_empty_heart_circle">
+
+            <ImageView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="center"
+                android:contentDescription="No favorites"
+                android:src="@drawable/fav"
+                app:tint="@color/primary" />
+        </FrameLayout>
+
+        <!-- Main Title -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="No Favorites Yet"
+            android:textColor="#1F1B2E"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <!-- Helpful Subtitle -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:lineSpacingExtra="3dp"
+            android:text="Tap the heart icon on any PDF file to save it here for quick access."
+            android:textColor="#6E6A7C"
+            android:textSize="14sp" />
+
+
+    </LinearLayout>
+
+
+</LinearLayout>
