@@ -1,6 +1,8 @@
 package com.skm.multipdfviewer.fragment
 
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -56,6 +58,26 @@ class FavouriteFragment : Fragment(),PDFAdapter.clickInterface {
                     mAdapter.isGridView = false
                     binding.recyclerView.layoutManager = LinearLayoutManager(requireContext())
                 }
+            }
+        }
+
+        binding.etSearchPdf.addTextChangedListener(object : TextWatcher {
+
+            override fun afterTextChanged(p0: Editable?) {
+            }
+
+            override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+            }
+
+            override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+                filterPDFs(p0?.toString().orEmpty())
+            }
+
+        })
+
+        binding.btnClearSearch.setOnClickListener {
+            if (binding.etSearchPdf.text.toString().isNotEmpty()) {
+                binding.etSearchPdf.setText("")
             }
         }
 
@@ -133,5 +155,28 @@ class FavouriteFragment : Fragment(),PDFAdapter.clickInterface {
         }
     }
 
+    private fun filterPDFs(query: String) {
+        val searchText = query.trim()
+        /*val filteredList = if (searchText.isEmpty()) {
+            mPDFList
+        } else {
+            mPDFList.filter { pdf ->
+                pdf.name.toString().contains(searchText, ignoreCase = true)
+            }
+        }
+        mAdapter.submitList(filteredList.map { it.copy() })*/
+
+        if (searchText.isEmpty()) {
+            // Because mPDFList was modified, you must reload from the database here
+            observePDFs()
+        } else {
+            // Modifies mPDFList directly in-place by keeping only matching items
+            mPDFList.retainAll { pdf ->
+                pdf.name.toString().contains(searchText, ignoreCase = true)
+            }
+            mAdapter.submitList(mPDFList.map { it.copy() })
+        }
+
+    }
 
 }
