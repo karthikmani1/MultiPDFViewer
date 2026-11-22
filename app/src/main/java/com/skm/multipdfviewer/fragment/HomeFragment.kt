@@ -120,10 +120,16 @@ class HomeFragment : Fragment(),PDFAdapter.clickInterface {
             //mPDFList = ArrayList()
             //mPDFList = pdfList.toCollection(ArrayList())
 
+            binding.emptyFavLayout.visibility = View.GONE
+            binding.recyclerView.visibility = View.VISIBLE
+
             mAdapter.submitList(
                 pdfList.map { it.copy() }
             )
             //binding.recyclerView.adapter = mAdapter
+        }else {
+            binding.emptyFavLayout.visibility = View.VISIBLE
+            binding.recyclerView.visibility = View.GONE
         }
 
     }
