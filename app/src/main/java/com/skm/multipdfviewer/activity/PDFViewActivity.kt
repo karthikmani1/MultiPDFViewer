@@ -1,18 +1,11 @@
 package com.skm.multipdfviewer.activity
 
-import android.annotation.SuppressLint
 import android.content.Context
 import android.net.Uri
-import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.view.View
-import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.updatePadding
 import androidx.lifecycle.lifecycleScope
 import com.skm.multipdfviewer.R
 import com.skm.multipdfviewer.databinding.ActivityPdfviewBinding
@@ -92,7 +85,6 @@ class PDFViewActivity : BaseActivity() {
             }
         }
 
-
     }
 
     private fun updateFav(fav: Int) {
@@ -118,13 +110,13 @@ class PDFViewActivity : BaseActivity() {
 
     private fun dislike() {
         mBinding.imgLike.isSelected = false
-        mBinding.imgLike.setColorFilter(ContextCompat.getColor(context, R.color.white), android.graphics.PorterDuff.Mode.MULTIPLY)
+        //mBinding.imgLike.setColorFilter(ContextCompat.getColor(context, R.color.white), android.graphics.PorterDuff.Mode.MULTIPLY)
         mBinding.imgDisLike.setColorFilter(ContextCompat.getColor(context, R.color.red), android.graphics.PorterDuff.Mode.MULTIPLY)
     }
 
     private fun like() {
         mBinding.imgLike.isSelected = true
-        mBinding.imgLike.setColorFilter(ContextCompat.getColor(context, R.color.dark_green), android.graphics.PorterDuff.Mode.MULTIPLY)
+        //mBinding.imgLike.setColorFilter(ContextCompat.getColor(context, R.color.dark_green), android.graphics.PorterDuff.Mode.MULTIPLY)
         mBinding.imgDisLike.setColorFilter(ContextCompat.getColor(context, R.color.white), android.graphics.PorterDuff.Mode.MULTIPLY)
     }
 
@@ -208,5 +200,6 @@ class PDFViewActivity : BaseActivity() {
         var pos = cPos
         mBinding.txtPos.text = (pos+1).toString()
     }
+
 
 }

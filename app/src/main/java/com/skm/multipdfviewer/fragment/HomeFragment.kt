@@ -84,6 +84,19 @@ class HomeFragment : Fragment(),PDFAdapter.clickInterface {
             }
         }
 
+        binding.btnCloseSelection.setOnClickListener {
+            mAdapter.clearSelection()
+        }
+
+        binding.btnDeleteSelected.setOnClickListener {
+            val itemsToDelete = mAdapter.getSelectedItems()
+            if (itemsToDelete.isNotEmpty()) {
+                // Delete items from your database / storage / ViewModel here
+                deleteMultiplePdfs(itemsToDelete)
+                mAdapter.clearSelection()
+            }
+        }
+
         return binding.root
     }
 
@@ -180,5 +193,45 @@ class HomeFragment : Fragment(),PDFAdapter.clickInterface {
         }
 
     }
+
+    override fun onSelectionChanged(selectedCount: Int) {
+        if (selectedCount > 0) {
+            binding.selectionActionBar.visibility = View.VISIBLE
+            binding.txtSelectedCount.text = "$selectedCount Selected"
+        } else {
+            binding.selectionActionBar.visibility = View.GONE
+        }
+    }
+
+    private fun deleteMultiplePdfs(selectedItems: List<PDFData>) {
+        val idsToDelete = selectedItems.map { it.id }
+
+        lifecycleScope.launch(Dispatchers.IO) {
+            try {
+                // 1. Delete all selected rows from Room Database in one query
+                dataBase.deleteMultipleRows(idsToDelete)
+
+                withContext(Dispatchers.Main) {
+                    if (::mAdapter.isInitialized) {
+                        mAdapter.clearSelection()
+                    }
+                }
+
+                /*val idSet = idsToDelete.toSet()
+                mPDFList.removeAll { it.id in idSet }
+
+                // 3. Update UI on the Main thread
+                withContext(Dispatchers.Main) {
+                    if (::mAdapter.isInitialized) {
+                        mAdapter.clearSelection()
+                        mAdapter.submitList(mPDFList.toList()) // Since PDFAdapter extends ListAdapter
+                    }
+                }*/
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+        }
+    }
+
 
 }

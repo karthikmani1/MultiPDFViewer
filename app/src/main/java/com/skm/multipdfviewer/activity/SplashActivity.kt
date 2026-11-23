@@ -15,7 +15,7 @@ class SplashActivity : BaseActivity() {
             val intent = Intent(this, NewMainActivity::class.java)
             startActivity(intent)
             finish()
-        }, 1500L)
+        }, 1000L)
 
     }
 }

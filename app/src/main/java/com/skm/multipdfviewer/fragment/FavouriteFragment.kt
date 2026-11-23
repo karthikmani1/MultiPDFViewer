@@ -89,7 +89,7 @@ class FavouriteFragment : Fragment(),PDFAdapter.clickInterface {
         Log.d(TAG, "onViewCreated: ")
 
         mAdapter = PDFAdapter(requireContext(), this,
-            AppUtils.ALL)
+            AppUtils.FAV)
         binding.recyclerView.adapter = mAdapter
 
         observePDFs()
@@ -153,6 +153,10 @@ class FavouriteFragment : Fragment(),PDFAdapter.clickInterface {
                 e.printStackTrace()
             }
         }
+    }
+
+    override fun onSelectionChanged(selectedCount: Int) {
+
     }
 
     private fun filterPDFs(query: String) {

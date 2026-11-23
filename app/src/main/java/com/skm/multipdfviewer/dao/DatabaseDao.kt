@@ -37,4 +37,7 @@ interface DatabaseDao {
     @Query("DELETE FROM pdf_table WHERE fav != 1")
     suspend fun deleteExceptLiked()
 
+    @Query("DELETE FROM pdf_table WHERE id IN (:ids)")
+    suspend fun deleteMultipleRows(ids: List<Long>)
+
 }

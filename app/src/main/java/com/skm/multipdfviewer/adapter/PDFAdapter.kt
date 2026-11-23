@@ -189,6 +189,11 @@ class PDFAdapter(
         private const val VIEW_TYPE_GRID = 1
     }
 
+    // Track selected PDF IDs
+    private val selectedIds = mutableSetOf<Long>()
+    val isSelectionMode: Boolean
+        get() = selectedIds.isNotEmpty()
+
     var isGridView: Boolean = false
         set(value) {
             if (field != value) {
@@ -225,7 +230,7 @@ class PDFAdapter(
                 txtName = holder.mBinding.txtName,
                 txtSize = holder.mBinding.txtSize,
                 cardView = holder.mBinding.cardView,
-                imgDelete = holder.mBinding.imgDelete
+                imgSelectedTick = holder.mBinding.imgSelectedTick
             )
             is ListViewHolder -> bindViews(
                 holder = holder,
@@ -233,7 +238,7 @@ class PDFAdapter(
                 txtName = holder.mBinding.txtName,
                 txtSize = holder.mBinding.txtSize,
                 cardView = holder.mBinding.cardView,
-                imgDelete = holder.mBinding.imgDelete
+                imgSelectedTick = holder.mBinding.imgSelectedTick
             )
         }
     }
@@ -244,35 +249,60 @@ class PDFAdapter(
         txtName: TextView,
         txtSize: TextView,
         cardView: View,
-        imgDelete: View
+        imgSelectedTick: View
     ) {
         txtName.text = item.name
         txtSize.text = AppUtils.formatFileSize(item.size)
 
+        val isSelected = selectedIds.contains(item.id)
+        imgSelectedTick.visibility = if (isSelected) View.VISIBLE else View.GONE
+
+        if (type == AppUtils.ALL) {
+            // Long press starts selection mode
+            cardView.setOnLongClickListener {
+                val pos = holder.bindingAdapterPosition
+                if (pos != RecyclerView.NO_POSITION) {
+                    toggleSelection(getItem(pos).id)
+                }
+                true
+            }
+        }
+
         cardView.setOnClickListener {
+
             val pos = holder.bindingAdapterPosition
             if (pos != RecyclerView.NO_POSITION) {
-                cInterface.clickEvent(pos)
+                if (selectedIds.isNotEmpty() && type == AppUtils.ALL) {
+                    toggleSelection(getItem(pos).id)
+                } else {
+                    cInterface.clickEvent(pos)
+                }
             }
+
         }
 
         Log.d("PDFAdapter", "type: $type")
 
-        imgDelete.setOnClickListener {
-            val pos = holder.bindingAdapterPosition
-            if (pos != RecyclerView.NO_POSITION) {
-                cInterface.deleteItem(pos, getItem(pos).id)
-            }
-        }
     }
 
-    private fun updateItem(
-        position: Int,
-        update: (PDFData) -> PDFData
-    ) {
-        val updatedList = currentList.toMutableList()
-        updatedList[position] = update(updatedList[position])
-        submitList(updatedList)
+    private fun toggleSelection(id: Long) {
+        if (selectedIds.contains(id)) {
+            selectedIds.remove(id)
+        } else {
+            selectedIds.add(id)
+        }
+        notifyDataSetChanged()
+        cInterface.onSelectionChanged(selectedIds.size)
+    }
+
+    fun getSelectedItems(): List<PDFData> {
+        return currentList.filter { selectedIds.contains(it.id) }
+    }
+
+    fun clearSelection() {
+        selectedIds.clear()
+        notifyDataSetChanged()
+        cInterface.onSelectionChanged(0)
     }
 
     class ListViewHolder(val mBinding: AdapterPdfBinding) :
@@ -284,5 +314,6 @@ class PDFAdapter(
     interface clickInterface {
         fun clickEvent(position: Int)
         fun deleteItem(position: Int, id: Long)
+        fun onSelectionChanged(selectedCount: Int)
     }
 }

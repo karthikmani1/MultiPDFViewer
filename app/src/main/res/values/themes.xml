@@ -3,6 +3,7 @@
     <style name="Base.Theme.MultiPDFViewer" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Customize your light theme here. -->
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
 
         <!-- Set status bar background to #F7F4FF -->
         <item name="android:statusBarColor">#ded0fc</item>
