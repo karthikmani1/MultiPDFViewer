@@ -32,6 +32,7 @@ class HomeFragment : Fragment(),PDFAdapter.clickInterface {
 
     private lateinit var mAdapter: PDFAdapter
     private lateinit var binding: FragmentHomeBinding
+    var filteredList = ArrayList<PDFData>()
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -149,6 +150,10 @@ class HomeFragment : Fragment(),PDFAdapter.clickInterface {
 
     override fun clickEvent(position: Int) {
         try {
+            if (filteredList.isNotEmpty()){
+                mPDFList = filteredList
+            }
+
             callPDFView(position)
         }catch (e:Exception){
             e.printStackTrace()
@@ -182,14 +187,20 @@ class HomeFragment : Fragment(),PDFAdapter.clickInterface {
         }mAdapter.submitList(filteredList.map { it.copy() })*/
 
         if (searchText.isEmpty()) {
-            // Because mPDFList was modified, you must reload from the database here
             observePDFs()
         } else {
-            // Modifies mPDFList directly in-place by keeping only matching items
-            mPDFList.retainAll { pdf ->
+
+            filteredList = mPDFList.filter { pdf ->
+                pdf.name.toString().contains(searchText, ignoreCase = true)
+            } as ArrayList<PDFData>
+
+            mAdapter.submitList(filteredList.map { it.copy() })
+
+            // Modifies mPDFList directly...
+            /*mPDFList.retainAll { pdf ->
                 pdf.name.toString().contains(searchText, ignoreCase = true)
             }
-            mAdapter.submitList(mPDFList.map { it.copy() })
+            mAdapter.submitList(mPDFList.map { it.copy() })*/
         }
 
     }

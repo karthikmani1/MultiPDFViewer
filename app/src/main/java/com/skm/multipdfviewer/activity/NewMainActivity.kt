@@ -39,7 +39,7 @@ class NewMainActivity : BaseActivity() {
     lateinit var navHost: NavHostFragment
     lateinit var graph: NavGraph
 
-    var fab: FloatingActionButton? = null
+    lateinit var fab: FloatingActionButton
 
 
     val dataBase by lazy { AppDatabase.getDatabase(this).mDataBaseDao() }
@@ -54,6 +54,8 @@ class NewMainActivity : BaseActivity() {
 
         mContext = this@NewMainActivity
 
+        fab = findViewById(R.id.fab)
+
         bottomNavigationView = findViewById(R.id.bottomNavigationView)
         bottomNavigationView.inflateMenu(R.menu.multi_pdf_menu)
 
@@ -62,34 +64,13 @@ class NewMainActivity : BaseActivity() {
         val navInflater = navController.navInflater
 
         graph = navInflater.inflate(R.navigation.nav_graph)
-        fab = findViewById(R.id.fab)
 
         navController.graph = graph
 
         NavigationUI.setupWithNavController(bottomNavigationView, navController)
 
-        fab!!.setOnClickListener {
-
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                selectPDF()
-            } else {
-
-                if ((ActivityCompat.checkSelfPermission(
-                        this@NewMainActivity,
-                        android.Manifest.permission.READ_EXTERNAL_STORAGE)
-                            != PackageManager
-                        .PERMISSION_GRANTED)) {
-                    ActivityCompat.requestPermissions(
-                        this@NewMainActivity,
-                        arrayOf<String>(
-                            android.Manifest.permission.READ_EXTERNAL_STORAGE,
-                            android.Manifest.permission.WRITE_EXTERNAL_STORAGE),
-                        1)
-                } else {
-                    selectPDF()
-                }
-
-            }
+        fab.setOnClickListener {
+            selectPDF()
         }
 
         pdfPickerLauncher = registerForActivityResult<Intent, ActivityResult>(
@@ -192,17 +173,6 @@ class NewMainActivity : BaseActivity() {
 
         pdfPickerLauncher?.launch(intent)
 
-    }
-
-    override fun onRequestPermissionsResult(
-        requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-
-        if (requestCode == 1 && grantResults.size > 0) {
-            selectPDF()
-        } else {
-           shortToast("Permission Denied")
-        }
     }
 
     private fun getFileName(uri: Uri): String? {

@@ -1,21 +1,25 @@
 package com.skm.multipdfviewer.activity
 
 import android.content.Context
+import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import android.view.View
 import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
 import androidx.lifecycle.lifecycleScope
 import com.skm.multipdfviewer.R
 import com.skm.multipdfviewer.databinding.ActivityPdfviewBinding
 import com.skm.multipdfviewer.db.AppDatabase
 import com.skm.multipdfviewer.pojo.PDFData
 import com.skm.multipdfviewer.utils.AppUtils
+import com.skm.multipdfviewer.utils.longToast
 import com.skm.multipdfviewer.utils.shortToast
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.File
 
 class PDFViewActivity : BaseActivity() {
 
@@ -24,6 +28,8 @@ class PDFViewActivity : BaseActivity() {
     private var mPDFList: ArrayList<PDFData>? = null
     private lateinit var context: Context
     val dataBase by lazy { AppDatabase.getDatabase(this).mDataBaseDao() }
+
+    val TAG = "PDFViewActivity"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -67,9 +73,9 @@ class PDFViewActivity : BaseActivity() {
             updateFav(1)
         }
 
-        mBinding.imgDisLike.setOnClickListener {
+        /*mBinding.imgDisLike.setOnClickListener {
             updateFav(2)
-        }
+        }*/
 
         mBinding.imgBack.setOnClickListener {
             finish()
@@ -83,6 +89,10 @@ class PDFViewActivity : BaseActivity() {
             }else {
                 updateFav(2)
             }
+        }
+
+        mBinding.imgShare.setOnClickListener {
+            sharePdf(mPDFList?.get(cPos))
         }
 
     }
@@ -111,13 +121,13 @@ class PDFViewActivity : BaseActivity() {
     private fun dislike() {
         mBinding.imgLike.isSelected = false
         //mBinding.imgLike.setColorFilter(ContextCompat.getColor(context, R.color.white), android.graphics.PorterDuff.Mode.MULTIPLY)
-        mBinding.imgDisLike.setColorFilter(ContextCompat.getColor(context, R.color.red), android.graphics.PorterDuff.Mode.MULTIPLY)
+        //mBinding.imgDisLike.setColorFilter(ContextCompat.getColor(context, R.color.red), android.graphics.PorterDuff.Mode.MULTIPLY)
     }
 
     private fun like() {
         mBinding.imgLike.isSelected = true
         //mBinding.imgLike.setColorFilter(ContextCompat.getColor(context, R.color.dark_green), android.graphics.PorterDuff.Mode.MULTIPLY)
-        mBinding.imgDisLike.setColorFilter(ContextCompat.getColor(context, R.color.white), android.graphics.PorterDuff.Mode.MULTIPLY)
+        //mBinding.imgDisLike.setColorFilter(ContextCompat.getColor(context, R.color.white), android.graphics.PorterDuff.Mode.MULTIPLY)
     }
 
     private fun callPrevious() {
@@ -197,9 +207,69 @@ class PDFViewActivity : BaseActivity() {
     }
 
     fun updatePosition(){
-        var pos = cPos
+        val pos = cPos
         mBinding.txtPos.text = (pos+1).toString()
     }
 
+    private fun sharePdf(data: PDFData?) {
+
+        data?.let { pdfData ->
+
+            val storedUri = pdfData.sUri ?: return
+
+            lifecycleScope.launch(Dispatchers.IO) {
+                try {
+                    // 1. Create a temporary file in cacheDir
+                    val shareFolder = File(cacheDir, "shared_pdfs").apply { mkdirs() }
+                    val safeFileName = (pdfData.name ?: "document.pdf").let {
+                        if (it.endsWith(".pdf", ignoreCase = true)) it else "$it.pdf"
+                    }
+                    val tempFile = File(shareFolder, safeFileName)
+
+                    // 2. Copy bytes from content:// URI or raw file path
+                    if (storedUri.startsWith("content://")) {
+                        val sourceUri = Uri.parse(storedUri)
+                        contentResolver.openInputStream(sourceUri)?.use { input ->
+                            tempFile.outputStream().use { output ->
+                                input.copyTo(output)
+                            }
+                        } ?: throw IllegalStateException("Cannot open PDF stream")
+                    } else {
+                        File(storedUri).inputStream().use { input ->
+                            tempFile.outputStream().use { output ->
+                                input.copyTo(output)
+                            }
+                        }
+                    }
+
+                    // 3. Generate shareable FileProvider URI
+                    // Note: Ensure "${packageName}.fileprovider" matches android:authorities in AndroidManifest.xml
+                    val shareUri = FileProvider.getUriForFile(
+                        this@PDFViewActivity,
+                        "${packageName}.fileprovider",
+                        tempFile
+                    )
+
+                    // 4. Launch Share Sheet on Main thread
+                    withContext(Dispatchers.Main) {
+                        val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                            type = "application/pdf"
+                            putExtra(Intent.EXTRA_STREAM, shareUri)
+                            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        }
+                        startActivity(Intent.createChooser(shareIntent, "Share PDF"))
+                    }
+
+                } catch (e: Exception) {
+                    Log.e(TAG, "Error sharing PDF: ${e.message}")
+                    withContext(Dispatchers.Main) {
+                        longToast("Unable to share PDF. File may have been moved or deleted.")
+                    }
+                }
+            }
+
+        }
+
+    }
 
 }
