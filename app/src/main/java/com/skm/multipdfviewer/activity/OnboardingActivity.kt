@@ -16,8 +16,9 @@ import androidx.viewpager2.widget.ViewPager2
 import com.skm.multipdfviewer.R
 import com.skm.multipdfviewer.databinding.ActivityOnboardingBinding
 import com.skm.multipdfviewer.databinding.ItemOnboardingBinding
+import com.skm.multipdfviewer.utils.AppPrefs
 
-class OnboardingActivity : AppCompatActivity() {
+class OnboardingActivity : BaseActivity() {
 
     private lateinit var binding: ActivityOnboardingBinding
 
@@ -30,13 +31,13 @@ class OnboardingActivity : AppCompatActivity() {
     private val pages = listOf(
         OnboardingPage(
             imageRes = R.drawable.onboard_1,
-            title = "All Your PDFs in One Place",
+            title = "Store Your PDFs in One Place",
             description = "Quickly import, organize, and read multiple PDF documents seamlessly from your device."
         ),
         OnboardingPage(
             imageRes = R.drawable.onboard_2,
             title = "Fast Reading & Easy Sharing",
-            description = "Enjoy smooth page navigation, bookmark important files, and share PDFs in a single tap."
+            description = "Enjoy smooth page navigation, add important PDFs in your favourite list, and share PDFs in a single tap."
         )
     )
 
@@ -44,7 +45,7 @@ class OnboardingActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         // If already shown once, go straight to NewMainActivity
-        if (isOnboardingCompleted(this)) {
+        if (AppPrefs.isOnboardingCompleted(this)) {
             openMainAndFinish()
             return
         }
@@ -117,10 +118,8 @@ class OnboardingActivity : AppCompatActivity() {
     }
 
     private fun completeOnboarding() {
-        getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-            .edit()
-            .putBoolean(KEY_COMPLETED, true)
-            .apply()
+        AppPrefs.setOnboardingCompleted(this@OnboardingActivity,
+            true)
         openMainAndFinish()
     }
 
@@ -155,15 +154,5 @@ class OnboardingActivity : AppCompatActivity() {
         }
 
         override fun getItemCount(): Int = items.size
-    }
-
-    companion object {
-        private const val PREFS_NAME = "app_onboarding_prefs"
-        private const val KEY_COMPLETED = "onboarding_completed"
-
-        fun isOnboardingCompleted(context: Context): Boolean {
-            return context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-                .getBoolean(KEY_COMPLETED, false)
-        }
     }
 }

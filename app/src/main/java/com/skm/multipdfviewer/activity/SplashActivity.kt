@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Handler
 import android.os.Looper
 import com.skm.multipdfviewer.R
+import com.skm.multipdfviewer.utils.AppPrefs
 
 class SplashActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -12,11 +13,19 @@ class SplashActivity : BaseActivity() {
         setContentView(R.layout.activity_splash)
 
         Handler(Looper.getMainLooper()).postDelayed({
-            //val intent = Intent(this, NewMainActivity::class.java)
-            val intent = Intent(this, OnboardingActivity::class.java)
-            startActivity(intent)
+
+            val nextActivity = if (AppPrefs.isOnboardingCompleted(
+                    this@SplashActivity)) {
+                NewMainActivity::class.java
+            } else {
+                OnboardingActivity::class.java
+            }
+            startActivity(Intent(this, nextActivity))
             finish()
+
         }, 1000L)
 
     }
+
 }
+
