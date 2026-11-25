@@ -19,6 +19,27 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Google Official Test IDs (Safe for development & emulator/device testing)
+            manifestPlaceholders["ADMOB_APP_ID"] = "ca-app-pub-1512353254977091~1058949617"
+            buildConfigField("String", "BANNER_AD_UNIT_ID", "\"ca-app-pub-1512353254977091/6471058391\"")
+            buildConfigField("String", "INTERSTITIAL_AD_UNIT_ID", "\"ca-app-pub-1512353254977091/9483787430\"")
+        }
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+            // Replace these 3 strings with your REAL AdMob App ID & Ad Unit IDs
+            manifestPlaceholders["ADMOB_APP_ID"] = "ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY"
+            buildConfigField("String", "BANNER_AD_UNIT_ID", "\"ca-app-pub-XXXXXXXXXXXXXXXX/1111111111\"")
+            buildConfigField("String", "INTERSTITIAL_AD_UNIT_ID", "\"ca-app-pub-XXXXXXXXXXXXXXXX/2222222222\"")
+        }
+    }
+
+    /*buildTypes {
         release {
             isMinifyEnabled = false
             proguardFiles(
@@ -26,7 +47,7 @@ android {
                 "proguard-rules.pro"
             )
         }
-    }
+    }*/
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -34,7 +55,7 @@ android {
 
     buildFeatures {
         viewBinding = true
-        dataBinding = true
+        buildConfig = true
     }
     packaging {
         jniLibs {
@@ -69,7 +90,7 @@ dependencies {
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.navigation.ui.ktx)
 
-    //implementation(libs.play.services.ads)
-    //implementation(libs.user.messaging.platform)
+    implementation(libs.play.services.ads)
+    implementation(libs.user.messaging.platform)
 
 }

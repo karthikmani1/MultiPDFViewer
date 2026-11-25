@@ -19,12 +19,14 @@ import androidx.navigation.NavController
 import androidx.navigation.NavGraph
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.NavigationUI
+import com.google.android.gms.ads.AdView
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.skm.multipdfviewer.R
 import com.skm.multipdfviewer.adapter.PDFAdapter
 import com.skm.multipdfviewer.db.AppDatabase
 import com.skm.multipdfviewer.pojo.PDFData
+import com.skm.multipdfviewer.utils.AdManager
 import com.skm.multipdfviewer.utils.shortToast
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -48,9 +50,15 @@ class NewMainActivity : BaseActivity() {
     private lateinit var mAdapter: PDFAdapter
     private lateinit var mContext:Context
 
+    private var bannerAdView: AdView? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_new_main)
+
+        AdManager.initializeWithConsent(this) {
+            bannerAdView = AdManager.loadAdaptiveBanner(this, findViewById(R.id.adContainerView))
+        }
 
         mContext = this@NewMainActivity
 
@@ -258,6 +266,23 @@ class NewMainActivity : BaseActivity() {
 
         return fileSize
     }
+
+
+    override fun onPause() {
+        bannerAdView?.pause()
+        super.onPause()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        bannerAdView?.resume()
+    }
+
+    override fun onDestroy() {
+        bannerAdView?.destroy()
+        super.onDestroy()
+    }
+
 
     companion object {
         private const val TAG = "PDFPROCESS"

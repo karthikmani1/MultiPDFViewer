@@ -76,7 +76,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:layout_marginBottom="100dp" >
+        android:layout_marginBottom="160dp" >
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -162,13 +162,13 @@
         android:layout_gravity="bottom"
         android:layout_marginStart="10dp"
         android:layout_marginEnd="10dp"
-        android:layout_marginBottom="4dp"
+        android:layout_marginBottom="64dp"
         android:background="@drawable/bg_bottom_nav"
-        app:labelVisibilityMode="labeled"
+        app:elevation="2dp"
         app:itemBackground="@android:color/transparent"
-        app:itemTextColor="@drawable/bottom_nav_color"
         app:itemIconTint="@drawable/bottom_nav_color"
-        app:elevation="2dp" />
+        app:itemTextColor="@drawable/bottom_nav_color"
+        app:labelVisibilityMode="labeled" />
 
     <!-- Center FAB -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -176,12 +176,20 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|center_horizontal"
-        android:layout_marginBottom="50dp"
-        android:src="@drawable/baseline_add_24"
-        app:tint="@color/primary"
+        android:layout_marginBottom="110dp"
         android:elevation="12dp"
+        android:src="@drawable/baseline_add_24"
         app:backgroundTint="@color/white"
         app:fabSize="normal"
+        app:tint="@color/primary"
         app:useCompatPadding="false" />
+
+
+    <FrameLayout
+        android:id="@+id/adContainerView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="#FFFFFF" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -6,6 +6,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import androidx.activity.addCallback
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.lifecycle.lifecycleScope
@@ -13,6 +14,7 @@ import com.skm.multipdfviewer.R
 import com.skm.multipdfviewer.databinding.ActivityPdfviewBinding
 import com.skm.multipdfviewer.db.AppDatabase
 import com.skm.multipdfviewer.pojo.PDFData
+import com.skm.multipdfviewer.utils.AdManager
 import com.skm.multipdfviewer.utils.AppUtils
 import com.skm.multipdfviewer.utils.longToast
 import com.skm.multipdfviewer.utils.shortToast
@@ -35,6 +37,8 @@ class PDFViewActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         mBinding = ActivityPdfviewBinding.inflate(layoutInflater)
         setContentView(mBinding.root)
+
+        AdManager.preloadInterstitial(this)
 
         context = this@PDFViewActivity
 
@@ -78,7 +82,11 @@ class PDFViewActivity : BaseActivity() {
         }*/
 
         mBinding.imgBack.setOnClickListener {
-            finish()
+            exitWithAd()
+        }
+
+        onBackPressedDispatcher.addCallback(this) {
+            exitWithAd()
         }
 
         mBinding.imgLike.setOnClickListener {
@@ -270,6 +278,12 @@ class PDFViewActivity : BaseActivity() {
 
         }
 
+    }
+
+    fun exitWithAd(){
+        AdManager.showInterstitialOnExit(this) {
+            finish()
+        }
     }
 
 }
