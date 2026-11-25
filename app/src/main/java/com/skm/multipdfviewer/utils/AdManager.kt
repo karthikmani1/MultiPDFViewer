@@ -92,6 +92,21 @@ object AdManager {
         val adView = AdView(activity).apply {
             adUnitId = BANNER_AD_UNIT_ID
             setAdSize(getAdaptiveBannerSize(activity, adContainer))
+
+            Log.d(TAG, "Requesting BANNER_AD_UNIT_ID: $BANNER_AD_UNIT_ID")
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT
+            )
+            adListener = object : com.google.android.gms.ads.AdListener() {
+                override fun onAdLoaded() {
+                    Log.d(TAG, "Banner loaded successfully on ${android.os.Build.MODEL}")
+                }
+
+                override fun onAdFailedToLoad(error: LoadAdError) {
+                    Log.e(TAG, "Banner failed on ${android.os.Build.MODEL}: code=${error.code}, msg=${error.message}")
+                }
+            }
         }
         adContainer.removeAllViews()
         adContainer.addView(adView)
@@ -127,6 +142,8 @@ object AdManager {
 
         isInterstitialLoading = true
         val adRequest = AdRequest.Builder().build()
+
+        Log.d(TAG, "Requesting Interstitial with ID: $INTERSTITIAL_AD_UNIT_ID")
 
         InterstitialAd.load(
             activity.applicationContext,

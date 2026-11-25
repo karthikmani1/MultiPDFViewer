@@ -9,6 +9,7 @@ import android.os.Build
 import android.os.Bundle
 import android.provider.OpenableColumns
 import android.util.Log
+import android.widget.FrameLayout
 import android.widget.Toast
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.ActivityResultLauncher
@@ -56,8 +57,11 @@ class NewMainActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_new_main)
 
+        val adContainer = findViewById<FrameLayout>(R.id.adContainerView)
         AdManager.initializeWithConsent(this) {
-            bannerAdView = AdManager.loadAdaptiveBanner(this, findViewById(R.id.adContainerView))
+            adContainer.post {
+                bannerAdView = AdManager.loadAdaptiveBanner(this, adContainer)
+            }
         }
 
         mContext = this@NewMainActivity

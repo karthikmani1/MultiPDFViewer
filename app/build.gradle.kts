@@ -20,10 +20,10 @@ android {
 
     buildTypes {
         debug {
-            // Google Official Test IDs (Safe for development & emulator/device testing)
-            manifestPlaceholders["ADMOB_APP_ID"] = "ca-app-pub-1512353254977091~1058949617"
-            buildConfigField("String", "BANNER_AD_UNIT_ID", "\"ca-app-pub-1512353254977091/6471058391\"")
-            buildConfigField("String", "INTERSTITIAL_AD_UNIT_ID", "\"ca-app-pub-1512353254977091/9483787430\"")
+            // Google's Official Sample Test IDs (Everyone uses these exact numbers for testing)
+            manifestPlaceholders["ADMOB_APP_ID"] = "ca-app-pub-3940256099942544~3347511713"
+            buildConfigField("String", "BANNER_AD_UNIT_ID", "\"ca-app-pub-3940256099942544/9214589741\"")
+            buildConfigField("String", "INTERSTITIAL_AD_UNIT_ID", "\"ca-app-pub-3940256099942544/1033173712\"")
         }
         release {
             isMinifyEnabled = true
@@ -32,12 +32,13 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            // Replace these 3 strings with your REAL AdMob App ID & Ad Unit IDs
-            manifestPlaceholders["ADMOB_APP_ID"] = "ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY"
-            buildConfigField("String", "BANNER_AD_UNIT_ID", "\"ca-app-pub-XXXXXXXXXXXXXXXX/1111111111\"")
-            buildConfigField("String", "INTERSTITIAL_AD_UNIT_ID", "\"ca-app-pub-XXXXXXXXXXXXXXXX/2222222222\"")
+            // Your REAL AdMob App ID & Ad Unit IDs (Used only when generating Play Store Release)
+            manifestPlaceholders["ADMOB_APP_ID"] = "ca-app-pub-1512353254977091~1058949617"
+            buildConfigField("String", "BANNER_AD_UNIT_ID", "\"ca-app-pub-1512353254977091/6471058391\"")
+            buildConfigField("String", "INTERSTITIAL_AD_UNIT_ID", "\"ca-app-pub-1512353254977091/9483787430\"")
         }
     }
+
 
     /*buildTypes {
         release {
