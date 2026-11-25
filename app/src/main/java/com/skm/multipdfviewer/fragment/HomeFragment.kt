@@ -12,6 +12,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.*
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.skm.multipdfviewer.R
 import com.skm.multipdfviewer.activity.NewMainActivity.Companion.mPDFList
 import com.skm.multipdfviewer.adapter.PDFAdapter
@@ -92,9 +93,26 @@ class HomeFragment : Fragment(),PDFAdapter.clickInterface {
         binding.btnDeleteSelected.setOnClickListener {
             val itemsToDelete = mAdapter.getSelectedItems()
             if (itemsToDelete.isNotEmpty()) {
-                // Delete items from your database / storage / ViewModel here
-                deleteMultiplePdfs(itemsToDelete)
-                mAdapter.clearSelection()
+                val count = itemsToDelete.size
+                val title = if (count == 1) "Delete PDF" else "Delete PDF's"
+                val message = if (count == 1) {
+                    "Are you sure you want to remove \"${itemsToDelete.first().name ?: "this PDF"}\" from your list?"
+                } else {
+                    "Are you sure you want to remove these $count selected PDFs from your list?"
+                }
+
+                MaterialAlertDialogBuilder(requireContext())
+                    .setTitle(title)
+                    .setMessage(message)
+                    .setNegativeButton("Cancel") { dialog, _ ->
+                        dialog.dismiss()
+                    }
+                    .setPositiveButton("Delete") { dialog, _ ->
+                        deleteMultiplePdfs(itemsToDelete)
+                        mAdapter.clearSelection()
+                        dialog.dismiss()
+                    }
+                    .show()
             }
         }
 
