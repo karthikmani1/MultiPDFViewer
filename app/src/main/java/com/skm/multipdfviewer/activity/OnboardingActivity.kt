@@ -8,8 +8,10 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
+import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.text.HtmlCompat
 import androidx.core.view.WindowCompat
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2
@@ -25,21 +27,10 @@ class OnboardingActivity : BaseActivity() {
     data class OnboardingPage(
         val imageRes: Int,
         val title: String,
-        val description: String
+        @StringRes val descriptionRes: Int
     )
 
-    private val pages = listOf(
-        OnboardingPage(
-            imageRes = R.drawable.onboard_1,
-            title = "Store Your PDFs in One Place",
-            description = "Quickly import, organize, and read multiple PDF documents seamlessly from your device."
-        ),
-        OnboardingPage(
-            imageRes = R.drawable.onboard_2,
-            title = "Fast Reading & Easy Sharing",
-            description = "Enjoy smooth page navigation, add important PDFs in your favourite list, and share PDFs in a single tap."
-        )
-    )
+    private var pages = ArrayList<OnboardingPage>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -55,6 +46,21 @@ class OnboardingActivity : BaseActivity() {
 
         binding = ActivityOnboardingBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        pages.add(
+            OnboardingPage(
+                imageRes = R.drawable.onboard_1,
+                title = resources.getString(R.string.onboard_one_title),
+                descriptionRes = R.string.onboard_one
+            ))
+
+        pages.add(
+            OnboardingPage(
+                imageRes = R.drawable.onboard_2,
+                title = resources.getString(R.string.onboard_two_title),
+                descriptionRes = R.string.onboard_two
+            )
+        )
 
         binding.viewPager.adapter = OnboardingAdapter(pages)
         setupIndicators()
@@ -149,7 +155,8 @@ class OnboardingActivity : BaseActivity() {
             with(holder.itemBinding) {
                 ivOnboarding.setImageResource(item.imageRes)
                 tvTitle.text = item.title
-                tvDescription.text = item.description
+                val rawHtml = root.context.getString(item.descriptionRes)
+                tvDescription.text = HtmlCompat.fromHtml(rawHtml, HtmlCompat.FROM_HTML_MODE_LEGACY)
             }
         }
 

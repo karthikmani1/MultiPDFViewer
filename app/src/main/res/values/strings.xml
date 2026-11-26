@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">MultiPDFViewer</string>
+    <string name="app_name">Multi PDF Viewer</string>
     <string name="add_pdf">Add PDF</string>
     <string name="view_all_pdf">View All</string>
     <string name="clear">Clear All</string>
@@ -10,9 +10,27 @@
     <string name="txt_cancel">Cancel</string>
     <string name="home">Home</string>
     <string name="fav">Favourite</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="pdf_manager">PDF Manager</string>
-    <string name="search_pdf">Search PDFs...</string>
+    <string name="search_pdf">Search PDFs…</string>
+
+    <string name="onboard_one_title">Store Your PDFs in One Place</string>
+    <string name="onboard_two_title">Fast Reading &amp; Easy Sharing</string>
+
+    <string name="onboard_one"><![CDATA[Quickly import, organize, and read multiple PDFs directly from your phone storage.<br/><br/><font color="#E5484D"><b>Note:</b></font> Keep original files in their folder—moving or deleting a PDF on your device will remove its access here.]]></string>
+    <string name="onboard_two">Enjoy smooth page navigation, automatically resume right where you left off, add important PDFs in your favourite list, and share PDFs in a single tap.</string>
+
+    <string name="app_description">Organize • View • Search</string>
+    <string name="skip">Skip</string>
+    <string name="next">Next</string>
+    <string name="get_started">Get Started</string>
+    <string name="loading">Loading…</string>
+
+    <string name="fav_title">No Favorites Yet</string>
+    <string name="fav_content">Tap the fab button(+) to save PDF files here for quick access.</string>
+
+    <string name="no_pdf_title">No PDF</string>
+    <string name="no_pdf_content">Tap the fab button(+) to save PDF files here for quick access.</string>
+
+    <string name="selected">Selected</string>
 
 </resources>

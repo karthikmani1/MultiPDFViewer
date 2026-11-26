@@ -40,4 +40,7 @@ interface DatabaseDao {
     @Query("DELETE FROM pdf_table WHERE id IN (:ids)")
     suspend fun deleteMultipleRows(ids: List<Long>)
 
+    @Query("UPDATE pdf_table SET last_page = :lastPage WHERE id = :id")
+    suspend fun updateLastPage(lastPage: Int, id: Long)
+
 }

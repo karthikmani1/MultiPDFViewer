@@ -1,11 +1,16 @@
 package com.skm.multipdfviewer.activity
 
+import android.animation.AnimatorSet
+import android.animation.ObjectAnimator
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import android.view.ViewGroup
+import android.view.animation.OvershootInterpolator
+import android.widget.ImageView
 import androidx.activity.addCallback
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
@@ -16,6 +21,7 @@ import com.skm.multipdfviewer.db.AppDatabase
 import com.skm.multipdfviewer.pojo.PDFData
 import com.skm.multipdfviewer.utils.AdManager
 import com.skm.multipdfviewer.utils.AppUtils
+import com.skm.multipdfviewer.utils.HeartBurstView
 import com.skm.multipdfviewer.utils.longToast
 import com.skm.multipdfviewer.utils.shortToast
 import kotlinx.coroutines.Dispatchers
@@ -31,7 +37,7 @@ class PDFViewActivity : BaseActivity() {
     private lateinit var context: Context
     val dataBase by lazy { AppDatabase.getDatabase(this).mDataBaseDao() }
 
-    val TAG = "PDFViewActivity"
+    val TAG = "ViewPDF_Log::"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -93,8 +99,26 @@ class PDFViewActivity : BaseActivity() {
             mBinding.imgLike.isSelected = !mBinding.imgLike.isSelected
 
             if (mBinding.imgLike.isSelected) {
+                playHeartBurst(mBinding.imgLike)
                 updateFav(1)
             }else {
+                // Unfavourite: Small bounce
+                mBinding.imgLike.animate().cancel()
+
+                mBinding.imgLike.animate()
+                    .scaleX(0.8f)
+                    .scaleY(0.8f)
+                    .setDuration(100)
+                    .withEndAction {
+
+                        mBinding.imgLike.animate()
+                            .scaleX(1f)
+                            .scaleY(1f)
+                            .setDuration(150)
+                            .start()
+                    }
+                    .start()
+
                 updateFav(2)
             }
         }
@@ -183,6 +207,23 @@ class PDFViewActivity : BaseActivity() {
 
                     mBinding.idPDFView
                         .fromUri(uri)
+                        .defaultPage(list[cPos].lastPage)
+                        .onLoad { totalPages ->
+                            val currentDisplay = (mBinding.idPDFView.currentPage + 1).coerceIn(1, totalPages)
+                            mBinding.tvPdfPage.text = "Page $currentDisplay / $totalPages"
+                        }
+                        .onPageChange { page, pageCount ->
+
+                            mBinding.tvPdfPage.text = "Page ${page + 1} / $pageCount"
+
+                            list[cPos].lastPage = page
+                            mPDFList?.getOrNull(cPos)?.lastPage = page
+                            NewMainActivity.mPDFList.getOrNull(cPos)?.lastPage = page
+
+                            lifecycleScope.launch(Dispatchers.IO) {
+                                dataBase.updateLastPage(page, list[cPos].id)
+                            }
+                        }
                         .load()
 
                     checkFav(list[cPos].like)
@@ -285,5 +326,74 @@ class PDFViewActivity : BaseActivity() {
             finish()
         }
     }
+
+
+    private fun playHeartBurst(imgLike: ImageView) {
+
+        val parent = imgLike.parent as? ViewGroup ?: return
+
+        // Create particle overlay
+        val burstView = HeartBurstView(this)
+
+        // Position overlay over the parent layout
+        burstView.layout(
+            0,
+            0,
+            parent.width,
+            parent.height
+        )
+
+        parent.overlay.add(burstView)
+
+        // Get heart position relative to parent
+        val heartLocation = IntArray(2)
+        val parentLocation = IntArray(2)
+
+        imgLike.getLocationOnScreen(heartLocation)
+        parent.getLocationOnScreen(parentLocation)
+
+        val centerX =
+            (heartLocation[0] - parentLocation[0]) +
+                    imgLike.width / 2f
+
+        val centerY =
+            (heartLocation[1] - parentLocation[1]) +
+                    imgLike.height / 2f
+
+        // Start particle animation
+        burstView.startBurst(centerX, centerY)
+
+        // Heart bounce animation
+        imgLike.animate().cancel()
+
+        imgLike.scaleX = 1f
+        imgLike.scaleY = 1f
+
+        val scaleX = ObjectAnimator.ofFloat(
+            imgLike,
+            View.SCALE_X,
+            1f, 1.25f, 0.95f, 1.08f, 1f
+        )
+
+        val scaleY = ObjectAnimator.ofFloat(
+            imgLike,
+            View.SCALE_Y,
+            1f, 1.25f, 0.95f, 1.08f, 1f
+        )
+
+        AnimatorSet().apply {
+            playTogether(scaleX, scaleY)
+            duration = 1000
+            interpolator = OvershootInterpolator(1.2f)
+            start()
+        }
+
+        // Remove particles after animation
+        burstView.postDelayed({
+            burstView.cancelAnimation()
+            parent.overlay.remove(burstView)
+        }, 1200L)
+    }
+
 
 }

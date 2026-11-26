@@ -21,5 +21,7 @@ data class PDFData(
     @PrimaryKey(autoGenerate = true)
     var id: Long = 0,
     @ColumnInfo(name = "size")
-    var size: Long = 0
+    var size: Long = 0,
+    @ColumnInfo(name = "last_page")
+    var lastPage: Int = 0
 )

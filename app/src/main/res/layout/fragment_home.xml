@@ -11,7 +11,7 @@
     <!-- Rounded Search Bar -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="48dp"
+        android:layout_height="40dp"
         android:layout_marginTop="12dp"
         android:layout_marginStart="12dp"
         android:layout_marginEnd="12dp"
@@ -82,7 +82,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
-                android:text="1 Selected"
+                android:text="@string/selected"
                 android:textColor="@color/black"
                 android:textSize="15sp"
                 android:textStyle="bold" />
@@ -172,7 +172,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:text="No PDF"
+            android:text="@string/no_pdf_title"
             android:textColor="#1F1B2E"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -184,7 +184,7 @@
             android:layout_marginTop="8dp"
             android:gravity="center"
             android:lineSpacingExtra="3dp"
-            android:text="Tap the fab button(+) to save PDF files here for quick access."
+            android:text="@string/no_pdf_content"
             android:textColor="#6E6A7C"
             android:textSize="14sp" />
 

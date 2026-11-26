@@ -4,6 +4,8 @@
     <color name="white">#FFFFFFFF</color>
     <color name="red">#D3483D</color>
     <color name="dark_green">#FF018786</color>
+    <color name="app_name_black">#1E1B4B</color>
+    <color name="app_desc_blue">#3B0764</color>
 
     <!-- Violet Theme -->
     <color name="primary">#5425D6</color>

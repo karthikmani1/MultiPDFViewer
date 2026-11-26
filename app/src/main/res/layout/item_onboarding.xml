@@ -6,7 +6,6 @@
     android:layout_height="match_parent"
     android:background="#FFFFFF">
 
-    <!-- Top Full-Bleed Illustration (65% height) -->
     <ImageView
         android:id="@+id/ivOnboarding"
         android:layout_width="0dp"
