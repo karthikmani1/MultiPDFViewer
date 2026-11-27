@@ -12,6 +12,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.*
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.skm.multipdfviewer.R
 import com.skm.multipdfviewer.activity.NewMainActivity.Companion.mPDFList
@@ -19,12 +20,12 @@ import com.skm.multipdfviewer.adapter.PDFAdapter
 import com.skm.multipdfviewer.databinding.FragmentHomeBinding
 import com.skm.multipdfviewer.db.AppDatabase
 import com.skm.multipdfviewer.pojo.PDFData
-import com.skm.multipdfviewer.utils.AppUtils
+import com.skm.multipdfviewer.utils.*
 import com.skm.multipdfviewer.utils.callPDFView
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-
+import com.skm.multipdfviewer.databinding.DialogSortOptionsBinding
 
 class HomeFragment : Fragment(),PDFAdapter.clickInterface {
 
@@ -116,12 +117,15 @@ class HomeFragment : Fragment(),PDFAdapter.clickInterface {
             }
         }
 
+        binding.btnSort.setOnClickListener {
+            showSortBottomSheet(AppUtils.OPEN)
+        }
+
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        Log.d(TAG, "onViewCreated: ")
 
         mAdapter = PDFAdapter(requireContext(), this, AppUtils.ALL)
         binding.recyclerView.adapter = mAdapter
@@ -135,7 +139,6 @@ class HomeFragment : Fragment(),PDFAdapter.clickInterface {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 dataBase.getAllFile().collect { pdfList ->
                     // Update RecyclerView data
-                    Log.d(TAG, "observePDFs: ")
                     callAdapter(pdfList)
                 }
             }
@@ -159,6 +162,9 @@ class HomeFragment : Fragment(),PDFAdapter.clickInterface {
                 pdfList.map { it.copy() }
             )
             //binding.recyclerView.adapter = mAdapter
+
+            showSortBottomSheet(AppUtils.FILTER)
+
         }else {
             binding.emptyFavLayout.visibility = View.VISIBLE
             binding.recyclerView.visibility = View.GONE
@@ -262,5 +268,56 @@ class HomeFragment : Fragment(),PDFAdapter.clickInterface {
         }
     }
 
+
+    private fun showSortBottomSheet(action: String) {
+        val dialog = BottomSheetDialog(requireContext())
+        val sheetBinding = DialogSortOptionsBinding.inflate(layoutInflater)
+        dialog.setContentView(sheetBinding.root)
+
+        val currentOrder = AppPrefs.getSortOrder(requireContext())
+
+        // Show checkmark next to the active sort option
+        sheetBinding.checkNewest.visibility = if (currentOrder == SortOrder.NEWEST) View.VISIBLE else View.GONE
+        sheetBinding.checkNameAsc.visibility = if (currentOrder == SortOrder.NAME_ASC) View.VISIBLE else View.GONE
+        sheetBinding.checkNameDesc.visibility = if (currentOrder == SortOrder.NAME_DESC) View.VISIBLE else View.GONE
+        sheetBinding.checkSizeAsc.visibility = if (currentOrder == SortOrder.SIZE_ASC) View.VISIBLE else View.GONE
+        sheetBinding.checkSizeDesc.visibility = if (currentOrder == SortOrder.SIZE_DESC) View.VISIBLE else View.GONE
+
+        fun selectOrder(order: SortOrder) {
+            AppPrefs.setSortOrder(requireContext(), order)
+            applySortAndFilter()
+            dialog.dismiss()
+        }
+
+        sheetBinding.optionNewest.setOnClickListener { selectOrder(SortOrder.NEWEST) }
+        sheetBinding.optionNameAsc.setOnClickListener { selectOrder(SortOrder.NAME_ASC) }
+        sheetBinding.optionNameDesc.setOnClickListener { selectOrder(SortOrder.NAME_DESC) }
+        sheetBinding.optionSizeAsc.setOnClickListener { selectOrder(SortOrder.SIZE_ASC) }
+        sheetBinding.optionSizeDesc.setOnClickListener { selectOrder(SortOrder.SIZE_DESC) }
+
+        if (action == AppUtils.OPEN){
+            dialog.show()
+        }
+
+    }
+
+    private fun applySortAndFilter() {
+        val query = binding.etSearchPdf.text?.toString()?.trim().orEmpty()
+        val filteredList = if (query.isEmpty()) {
+            mPDFList
+        } else {
+            mPDFList.filter { it.name?.contains(query, ignoreCase = true) == true }
+        }
+
+        val sortedList = when (AppPrefs.getSortOrder(requireContext())) {
+            SortOrder.NEWEST -> filteredList.sortedByDescending { it.id }
+            SortOrder.NAME_ASC -> filteredList.sortedBy { it.name?.lowercase().orEmpty() }
+            SortOrder.NAME_DESC -> filteredList.sortedByDescending { it.name?.lowercase().orEmpty() }
+            SortOrder.SIZE_ASC -> filteredList.sortedBy { it.size }
+            SortOrder.SIZE_DESC -> filteredList.sortedByDescending { it.size }
+        }
+
+        mAdapter.submitList(sortedList) // Or update your adapter's list & notifyDataSetChanged()
+    }
 
 }

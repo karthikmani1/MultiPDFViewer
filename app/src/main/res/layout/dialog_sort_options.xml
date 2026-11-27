@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@drawable/bg_bottom_sheet_white"
+    android:orientation="vertical"
+    android:paddingHorizontal="20dp"
+    android:paddingTop="14dp"
+    android:paddingBottom="24dp">
+
+        <!-- Drag Handle -->
+        <View
+            android:layout_width="40dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="16dp"
+            android:background="#D1D5DB" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:text="Sort PDFs By"
+            android:textColor="#1E1B4B"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <!-- 1. Recently Added (Default) -->
+        <LinearLayout
+            android:id="@+id/optionNewest"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Recently Added"
+                android:textColor="#1F2937"
+                android:textSize="15sp" />
+
+            <ImageView
+                android:id="@+id/checkNewest"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_check"
+                android:visibility="gone"
+                app:tint="@color/primary" />
+        </LinearLayout>
+
+        <!-- 2. Name: A to Z -->
+        <LinearLayout
+            android:id="@+id/optionNameAsc"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Name (A → Z)"
+                android:textColor="#1F2937"
+                android:textSize="15sp" />
+
+            <ImageView
+                android:id="@+id/checkNameAsc"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_check"
+                android:visibility="gone"
+                app:tint="@color/primary" />
+        </LinearLayout>
+
+        <!-- 3. Name: Z to A -->
+        <LinearLayout
+            android:id="@+id/optionNameDesc"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Name (Z → A)"
+                android:textColor="#1F2937"
+                android:textSize="15sp" />
+
+            <ImageView
+                android:id="@+id/checkNameDesc"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_check"
+                android:visibility="gone"
+                app:tint="@color/primary" />
+        </LinearLayout>
+
+        <!-- 4. File Size: Low to High -->
+        <LinearLayout
+            android:id="@+id/optionSizeAsc"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="File Size (Low → High)"
+                android:textColor="#1F2937"
+                android:textSize="15sp" />
+
+            <ImageView
+                android:id="@+id/checkSizeAsc"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_check"
+                android:visibility="gone"
+                app:tint="@color/primary" />
+        </LinearLayout>
+
+        <!-- 5. File Size: High to Low -->
+        <LinearLayout
+            android:id="@+id/optionSizeDesc"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="File Size (High → Low)"
+                android:textColor="#1F2937"
+                android:textSize="15sp" />
+
+            <ImageView
+                android:id="@+id/checkSizeDesc"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_check"
+                android:visibility="gone"
+                app:tint="@color/primary" />
+        </LinearLayout>
+
+
+</LinearLayout>

@@ -17,6 +17,8 @@ object AppUtils {
     const val LISTDATA = "LISTDATA"
     const val FAV = "FAV"
     const val ALL = "ALL"
+    const val OPEN = "OPEN"
+    const val FILTER = "FILTER"
 
     // https://stackoverflow.com/questions/2975197/convert-file-uri-to-file-in-android
 

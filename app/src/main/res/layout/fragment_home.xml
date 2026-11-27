@@ -97,6 +97,22 @@
                 app:tint="@color/red" />
         </LinearLayout>
 
+        <RelativeLayout
+            android:id="@+id/btnSort"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_view_toggle"
+            android:layout_alignParentEnd="true">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_centerInParent="true"
+                android:contentDescription="Sort PDFs"
+                android:src="@drawable/ic_sort"
+                app:tint="@color/primary"
+                />
+        </RelativeLayout>
 
         <RadioGroup
             android:id="@+id/viewToggle"
@@ -105,9 +121,10 @@
             android:orientation="horizontal"
             android:gravity="center"
             android:padding="4dp"
-            android:layout_alignParentEnd="true"
+            android:layout_toStartOf="@id/btnSort"
             android:checkedButton="@id/btnList"
-            android:background="@drawable/bg_view_toggle">
+            android:background="@drawable/bg_view_toggle"
+            android:layout_marginEnd="8dp">
 
             <RadioButton
                 android:id="@+id/btnList"
