@@ -6,20 +6,22 @@ import android.os.Handler
 import android.os.Looper
 import com.skm.multipdfviewer.R
 import com.skm.multipdfviewer.utils.AppPrefs
+import com.skm.multipdfviewer.utils.BiometricAuthHelper
 
 class SplashActivity : BaseActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_splash)
 
         Handler(Looper.getMainLooper()).postDelayed({
 
-            val nextActivity = if (AppPrefs.isOnboardingCompleted(
-                    this@SplashActivity)) {
-                NewMainActivity::class.java
-            } else {
-                OnboardingActivity::class.java
+            val nextActivity = when {
+                !AppPrefs.isOnboardingCompleted(this) -> OnboardingActivity::class.java
+                AppPrefs.isAppLockEnabled(this) && BiometricAuthHelper.canAuthenticate(this) -> LockActivity::class.java
+                else -> NewMainActivity::class.java
             }
+
             startActivity(Intent(this, nextActivity))
             finish()
 

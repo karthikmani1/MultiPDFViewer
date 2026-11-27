@@ -7,8 +7,9 @@ object AppPrefs {
 
     private const val PREFS_NAME = "app_onboarding_prefs"
     private const val KEY_ONBOARDING_COMPLETED = "onboarding_completed"
+    private const val KEY_APP_LOCK_ENABLED = "app_lock_enabled"
 
-    private fun getPrefs(context: Context): SharedPreferences {
+    fun getPrefs(context: Context): SharedPreferences {
         return context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
     }
 
@@ -25,4 +26,13 @@ object AppPrefs {
             .putBoolean(KEY_ONBOARDING_COMPLETED, completed)
             .apply()
     }
+
+    fun isAppLockEnabled(context: Context): Boolean =
+        getPrefs(context).getBoolean(AppPrefs.KEY_APP_LOCK_ENABLED, true)
+
+    fun setAppLockEnabled(context: Context, enabled: Boolean) {
+        getPrefs(context).edit().
+        putBoolean(AppPrefs.KEY_APP_LOCK_ENABLED, enabled).apply()
+    }
+
 }
