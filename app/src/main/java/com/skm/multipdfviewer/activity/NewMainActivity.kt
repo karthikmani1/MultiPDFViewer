@@ -1,5 +1,6 @@
 package com.skm.multipdfviewer.activity
 
+import android.app.Activity
 import android.content.ClipData
 import android.content.Context
 import android.content.Intent
@@ -14,7 +15,7 @@ import android.widget.Toast
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.app.ActivityCompat
+import androidx.activity.result.IntentSenderRequest
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavController
 import androidx.navigation.NavGraph
@@ -23,6 +24,14 @@ import androidx.navigation.ui.NavigationUI
 import com.google.android.gms.ads.AdView
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
+import com.google.android.material.snackbar.Snackbar
+import com.google.android.play.core.appupdate.AppUpdateManager
+import com.google.android.play.core.appupdate.AppUpdateManagerFactory
+import com.google.android.play.core.appupdate.AppUpdateOptions
+import com.google.android.play.core.install.InstallStateUpdatedListener
+import com.google.android.play.core.install.model.AppUpdateType
+import com.google.android.play.core.install.model.InstallStatus
+import com.google.android.play.core.install.model.UpdateAvailability
 import com.skm.multipdfviewer.R
 import com.skm.multipdfviewer.adapter.PDFAdapter
 import com.skm.multipdfviewer.db.AppDatabase
@@ -53,6 +62,22 @@ class NewMainActivity : BaseActivity() {
 
     private var bannerAdView: AdView? = null
 
+    private var appUpdateManager: AppUpdateManager? = null
+
+    private val updateLauncher = registerForActivityResult(
+        ActivityResultContracts.StartIntentSenderForResult()
+    ) { result ->
+        if (result.resultCode != Activity.RESULT_OK) {
+            // User declined or canceled the update
+        }
+    }
+
+    private val installStateListener = InstallStateUpdatedListener { state ->
+        if (state.installStatus() == InstallStatus.DOWNLOADED) {
+            showRestartSnackbar()
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_new_main)
@@ -65,6 +90,8 @@ class NewMainActivity : BaseActivity() {
         }
 
         mContext = this@NewMainActivity
+
+        checkForAppUpdate()
 
         fab = findViewById(R.id.fab)
 
@@ -280,11 +307,62 @@ class NewMainActivity : BaseActivity() {
     override fun onResume() {
         super.onResume()
         bannerAdView?.resume()
+
+        appUpdateManager?.appUpdateInfo?.addOnSuccessListener { info ->
+            if (info.installStatus() == InstallStatus.DOWNLOADED) {
+                showRestartSnackbar()
+            }
+        }
+
     }
 
     override fun onDestroy() {
         bannerAdView?.destroy()
+
+        appUpdateManager?.unregisterListener(installStateListener)
+
         super.onDestroy()
+    }
+
+    private fun checkForAppUpdate() {
+        try {
+            appUpdateManager = AppUpdateManagerFactory.create(this)
+            appUpdateManager?.registerListener(installStateListener)
+
+            appUpdateManager?.appUpdateInfo?.addOnSuccessListener { info ->
+                val isUpdateAvailable =
+                    info.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE &&
+                            info.isUpdateTypeAllowed(AppUpdateType.FLEXIBLE)
+
+                if (isUpdateAvailable && !isFinishing && !isDestroyed) {
+                    try {
+                        appUpdateManager?.startUpdateFlowForResult(
+                            info,
+                            updateLauncher,
+                            AppUpdateOptions.newBuilder(AppUpdateType.FLEXIBLE).build()
+                        )
+                    }catch (e: Exception){
+                        e.printStackTrace()
+                    }
+                }
+            }?.addOnFailureListener { exp ->
+                Log.d("AppUpdate", "Update check skipped: ${exp.message}")
+            }
+        }catch (e: Exception){
+            e.printStackTrace()
+        }
+    }
+
+    private fun showRestartSnackbar() {
+        if (isFinishing || isDestroyed) return
+        val rootView = findViewById<android.view.View>(R.id.main) ?: return
+
+        Snackbar.make(rootView,
+            "New update downloaded and ready!",
+            Snackbar.LENGTH_INDEFINITE
+        ).setAction("Restart") {
+            appUpdateManager?.completeUpdate()
+        }.show()
     }
 
 

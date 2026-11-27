@@ -95,5 +95,7 @@ dependencies {
     implementation(libs.user.messaging.platform)
 
     implementation(libs.androidx.biometric)
+    implementation(libs.play.app.update)
+    implementation(libs.play.app.update.ktx)
 
 }

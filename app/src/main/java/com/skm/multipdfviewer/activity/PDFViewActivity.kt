@@ -9,6 +9,7 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowManager
 import android.view.animation.OvershootInterpolator
 import android.widget.ImageView
 import androidx.activity.addCallback
@@ -47,6 +48,7 @@ class PDFViewActivity : BaseActivity() {
         AdManager.preloadInterstitial(this)
 
         context = this@PDFViewActivity
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 
         try {
 
