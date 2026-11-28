@@ -7,12 +7,15 @@ import android.os.Looper
 import com.skm.multipdfviewer.R
 import com.skm.multipdfviewer.utils.AppPrefs
 import com.skm.multipdfviewer.utils.BiometricAuthHelper
+import com.skm.multipdfviewer.utils.SortOrder
 
 class SplashActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_splash)
+
+        AppPrefs.setSortOrder(this@SplashActivity, SortOrder.NORMAL_ORDER)
 
         Handler(Looper.getMainLooper()).postDelayed({
 

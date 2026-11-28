@@ -118,7 +118,7 @@ class HomeFragment : Fragment(),PDFAdapter.clickInterface {
         }
 
         binding.btnSort.setOnClickListener {
-            showSortBottomSheet(AppUtils.OPEN)
+            showSortBottomSheet()
         }
 
         return binding.root
@@ -163,7 +163,7 @@ class HomeFragment : Fragment(),PDFAdapter.clickInterface {
             )
             //binding.recyclerView.adapter = mAdapter
 
-            showSortBottomSheet(AppUtils.FILTER)
+            //applySortAndFilter()
 
         }else {
             binding.emptyFavLayout.visibility = View.VISIBLE
@@ -269,7 +269,7 @@ class HomeFragment : Fragment(),PDFAdapter.clickInterface {
     }
 
 
-    private fun showSortBottomSheet(action: String) {
+    private fun showSortBottomSheet() {
         val dialog = BottomSheetDialog(requireContext())
         val sheetBinding = DialogSortOptionsBinding.inflate(layoutInflater)
         dialog.setContentView(sheetBinding.root)
@@ -277,6 +277,7 @@ class HomeFragment : Fragment(),PDFAdapter.clickInterface {
         val currentOrder = AppPrefs.getSortOrder(requireContext())
 
         // Show checkmark next to the active sort option
+        sheetBinding.checkNormal.visibility = if (currentOrder == SortOrder.NORMAL_ORDER) View.VISIBLE else View.GONE
         sheetBinding.checkNewest.visibility = if (currentOrder == SortOrder.NEWEST) View.VISIBLE else View.GONE
         sheetBinding.checkNameAsc.visibility = if (currentOrder == SortOrder.NAME_ASC) View.VISIBLE else View.GONE
         sheetBinding.checkNameDesc.visibility = if (currentOrder == SortOrder.NAME_DESC) View.VISIBLE else View.GONE
@@ -289,15 +290,14 @@ class HomeFragment : Fragment(),PDFAdapter.clickInterface {
             dialog.dismiss()
         }
 
+        sheetBinding.optionNormalOrder.setOnClickListener { selectOrder(SortOrder.NORMAL_ORDER) }
         sheetBinding.optionNewest.setOnClickListener { selectOrder(SortOrder.NEWEST) }
         sheetBinding.optionNameAsc.setOnClickListener { selectOrder(SortOrder.NAME_ASC) }
         sheetBinding.optionNameDesc.setOnClickListener { selectOrder(SortOrder.NAME_DESC) }
         sheetBinding.optionSizeAsc.setOnClickListener { selectOrder(SortOrder.SIZE_ASC) }
         sheetBinding.optionSizeDesc.setOnClickListener { selectOrder(SortOrder.SIZE_DESC) }
 
-        if (action == AppUtils.OPEN){
-            dialog.show()
-        }
+        dialog.show()
 
     }
 
@@ -310,6 +310,7 @@ class HomeFragment : Fragment(),PDFAdapter.clickInterface {
         }
 
         val sortedList = when (AppPrefs.getSortOrder(requireContext())) {
+            SortOrder.NORMAL_ORDER -> filteredList.sortedBy { it.id }
             SortOrder.NEWEST -> filteredList.sortedByDescending { it.id }
             SortOrder.NAME_ASC -> filteredList.sortedBy { it.name?.lowercase().orEmpty() }
             SortOrder.NAME_DESC -> filteredList.sortedByDescending { it.name?.lowercase().orEmpty() }
@@ -317,7 +318,11 @@ class HomeFragment : Fragment(),PDFAdapter.clickInterface {
             SortOrder.SIZE_DESC -> filteredList.sortedByDescending { it.size }
         }
 
-        mAdapter.submitList(sortedList) // Or update your adapter's list & notifyDataSetChanged()
+        mPDFList = ArrayList(sortedList)
+
+        mAdapter.submitList(mPDFList) // Or update your adapter's list & notifyDataSetChanged()
     }
+
+
 
 }

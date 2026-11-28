@@ -28,6 +28,31 @@
 
         <!-- 1. Recently Added (Default) -->
         <LinearLayout
+            android:id="@+id/optionNormalOrder"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/normal_order"
+                android:textColor="#1F2937"
+                android:textSize="15sp" />
+
+            <ImageView
+                android:id="@+id/checkNormal"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_check"
+                android:visibility="gone"
+                app:tint="@color/primary" />
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/optionNewest"
             android:layout_width="match_parent"
             android:layout_height="48dp"
@@ -39,7 +64,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Recently Added"
+                android:text="@string/recently_added"
                 android:textColor="#1F2937"
                 android:textSize="15sp" />
 
@@ -65,7 +90,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Name (A → Z)"
+                android:text="@string/atoz"
                 android:textColor="#1F2937"
                 android:textSize="15sp" />
 
@@ -91,7 +116,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Name (Z → A)"
+                android:text="@string/ztoa"
                 android:textColor="#1F2937"
                 android:textSize="15sp" />
 
@@ -117,7 +142,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="File Size (Low → High)"
+                android:text="@string/low_high"
                 android:textColor="#1F2937"
                 android:textSize="15sp" />
 
@@ -143,7 +168,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="File Size (High → Low)"
+                android:text="@string/high_low"
                 android:textColor="#1F2937"
                 android:textSize="15sp" />
 

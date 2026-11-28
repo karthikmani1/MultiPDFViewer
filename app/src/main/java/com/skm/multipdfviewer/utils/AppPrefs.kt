@@ -37,7 +37,7 @@ object AppPrefs {
     }
 
     fun getSortOrder(context: Context): SortOrder {
-        val saved = getPrefs(context).getString(KEY_SORT_ORDER, SortOrder.NEWEST.key)
+        val saved = getPrefs(context).getString(KEY_SORT_ORDER, SortOrder.NORMAL_ORDER.key)
         return SortOrder.fromKey(saved)
     }
 

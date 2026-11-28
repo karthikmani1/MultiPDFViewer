@@ -1,6 +1,7 @@
 package com.skm.multipdfviewer.utils
 
 enum class SortOrder(val key: String) {
+    NORMAL_ORDER("normal"),
     NEWEST("newest"),
     NAME_ASC("name_asc"),
     NAME_DESC("name_desc"),

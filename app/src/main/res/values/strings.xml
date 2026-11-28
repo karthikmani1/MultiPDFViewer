@@ -36,4 +36,11 @@
     <string name="lock_screen_content">Verify with your fingerprint, face, or device PIN/pattern to access your PDFs.</string>
     <string name="unlock_app">Unlock App</string>
 
+    <string name="normal_order">Normal Order</string>
+    <string name="recently_added">Recently Added</string>
+    <string name="atoz">Name (A → Z)</string>
+    <string name="ztoa">Name (Z → A)</string>
+    <string name="low_high">File Size (Low → High)</string>
+    <string name="high_low">File Size (High → Low)</string>
+
 </resources>
