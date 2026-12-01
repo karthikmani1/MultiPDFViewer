@@ -8,6 +8,7 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import com.skm.multipdfviewer.activity.NewMainActivity
 import com.skm.multipdfviewer.activity.PDFViewActivity
+import com.skm.multipdfviewer.activity.SettingsActivity
 import com.skm.multipdfviewer.pojo.PDFData
 
 
@@ -74,4 +75,8 @@ fun Activity.showYesNoDialog(dialogLayout: Int): Dialog {
 fun Activity.openMainActivity() {
     startActivity(Intent(this, NewMainActivity::class.java))
     finish()
+}
+
+fun Activity.openSettingsActivity() {
+    startActivity(Intent(this, SettingsActivity::class.java))
 }

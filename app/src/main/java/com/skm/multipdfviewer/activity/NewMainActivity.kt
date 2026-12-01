@@ -1,29 +1,22 @@
 package com.skm.multipdfviewer.activity
 
-import android.app.Activity
 import android.content.ClipData
-import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.OpenableColumns
 import android.util.Log
 import android.widget.FrameLayout
-import android.widget.Toast
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.activity.result.IntentSenderRequest
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavController
 import androidx.navigation.NavGraph
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.NavigationUI
 import com.google.android.gms.ads.AdView
-import com.google.android.material.bottomnavigation.BottomNavigationView
-import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.play.core.appupdate.AppUpdateManager
 import com.google.android.play.core.appupdate.AppUpdateManagerFactory
@@ -33,41 +26,34 @@ import com.google.android.play.core.install.model.AppUpdateType
 import com.google.android.play.core.install.model.InstallStatus
 import com.google.android.play.core.install.model.UpdateAvailability
 import com.skm.multipdfviewer.R
-import com.skm.multipdfviewer.adapter.PDFAdapter
+import com.skm.multipdfviewer.databinding.ActivityNewMainBinding
 import com.skm.multipdfviewer.db.AppDatabase
 import com.skm.multipdfviewer.pojo.PDFData
 import com.skm.multipdfviewer.utils.AdManager
-import com.skm.multipdfviewer.utils.shortToast
+import com.skm.multipdfviewer.utils.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class NewMainActivity : BaseActivity() {
 
-    lateinit var bottomNavigationView: BottomNavigationView
-    lateinit var navController: NavController
 
-    //https://www.youtube.com/watch?v=hV8d3zfa5V0
+    lateinit var binding: ActivityNewMainBinding
+
+    lateinit var navController: NavController
     lateinit var navHost: NavHostFragment
     lateinit var graph: NavGraph
-
-    lateinit var fab: FloatingActionButton
-
 
     val dataBase by lazy { AppDatabase.getDatabase(this).mDataBaseDao() }
     private var pdfPickerLauncher: ActivityResultLauncher<Intent>? = null
 
-    private lateinit var mAdapter: PDFAdapter
-    private lateinit var mContext:Context
-
     private var bannerAdView: AdView? = null
-
     private var appUpdateManager: AppUpdateManager? = null
 
     private val updateLauncher = registerForActivityResult(
         ActivityResultContracts.StartIntentSenderForResult()
     ) { result ->
-        if (result.resultCode != Activity.RESULT_OK) {
+        if (result.resultCode != RESULT_OK) {
             // User declined or canceled the update
         }
     }
@@ -80,7 +66,8 @@ class NewMainActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_new_main)
+        binding = ActivityNewMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         val adContainer = findViewById<FrameLayout>(R.id.adContainerView)
         AdManager.initializeWithConsent(this) {
@@ -89,27 +76,25 @@ class NewMainActivity : BaseActivity() {
             }
         }
 
-        mContext = this@NewMainActivity
-
         checkForAppUpdate()
 
-        fab = findViewById(R.id.fab)
-
-        bottomNavigationView = findViewById(R.id.bottomNavigationView)
-        bottomNavigationView.inflateMenu(R.menu.multi_pdf_menu)
+        binding.bottomNavigationView.inflateMenu(R.menu.multi_pdf_menu)
 
         navHost = supportFragmentManager.findFragmentById(R.id.navHostFragment) as NavHostFragment
         navController = navHost.navController
         val navInflater = navController.navInflater
 
         graph = navInflater.inflate(R.navigation.nav_graph)
-
         navController.graph = graph
 
-        NavigationUI.setupWithNavController(bottomNavigationView, navController)
+        NavigationUI.setupWithNavController(binding.bottomNavigationView, navController)
 
-        fab.setOnClickListener {
+        binding.fab.setOnClickListener {
             selectPDF()
+        }
+
+        binding.btnSettings.setOnClickListener {
+            openSettingsActivity()
         }
 
         pdfPickerLauncher = registerForActivityResult<Intent, ActivityResult>(
@@ -130,7 +115,7 @@ class NewMainActivity : BaseActivity() {
 
                         var path: String? = ""
                         if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.Q) {
-                            path = pdfUri.path;
+                            path = pdfUri.path
                         }else {
                             contentResolver.takePersistableUriPermission(pdfUri,
                                 Intent.FLAG_GRANT_READ_URI_PERMISSION)
@@ -150,31 +135,10 @@ class NewMainActivity : BaseActivity() {
 
                 }
             } else {
-                Toast.makeText(this@NewMainActivity,
-                    "No PDF selected", Toast.LENGTH_SHORT).show()
+                shortToast("No PDF selected")
             }
         }
 
-    }
-
-    private fun removeAllPDF() {
-        lifecycleScope.launch(Dispatchers.IO) {
-            try {
-                //dataBase.deleteTable() //delete all records
-                dataBase.deleteExceptLiked() //delete except liked data...
-
-                withContext(Dispatchers.Main) {
-                    //update UI here.
-                    mPDFList.clear()
-                    Log.d(TAG, "getAllPDF: "+ mPDFList.size)
-                    if (::mAdapter.isInitialized) {
-                        mAdapter.notifyDataSetChanged()
-                    }
-                }
-            }catch (e:Exception){
-                e.printStackTrace()
-            }
-        }
     }
 
     private fun setDataInTable(pdfList: ArrayList<PDFData>) {

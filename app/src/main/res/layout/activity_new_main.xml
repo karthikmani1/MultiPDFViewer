@@ -140,6 +140,15 @@
                         android:textStyle="normal" />
                 </LinearLayout>
 
+                <ImageButton
+                    android:id="@+id/btnSettings"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_gravity="center_vertical"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/settings"
+                    app:tint="@color/primary" />
+
             </LinearLayout>
         </LinearLayout>
 

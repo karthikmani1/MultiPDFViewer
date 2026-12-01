@@ -43,4 +43,10 @@
     <string name="low_high">File Size (Low → High)</string>
     <string name="high_low">File Size (High → Low)</string>
 
+    <string name="app_version_format">Version %1$s</string>
+    <string name="auth_info_err">Please set up a screen lock (PIN, pattern, or fingerprint) in phone Settings first.</string>
+    <string name="share_app">Share App via</string>
+    <string name="no_mail">No email app found on this device.</string>
+    <string name="no_url">Unable to open link.</string>
+
 </resources>
