@@ -27,7 +27,6 @@
             android:layout_height="36dp"
             android:background="@drawable/blue_circle"
             android:contentDescription="Back"
-            android:padding="8dp"
             android:src="@drawable/ic_back"
             app:tint="@color/white" />
 
@@ -35,32 +34,30 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="14dp"
-            android:text="Settings"
+            android:text="@string/settings"
             android:textColor="#1E1B4B"
             android:textSize="20sp"
             android:textStyle="bold" />
     </LinearLayout>
 
-    <ScrollView
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:clipToPadding="false"
-        android:padding="16dp">
+        android:padding="16dp"
+        android:clipChildren="false"
+        android:clipToPadding="false">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-    <!-- ===================================================== -->
-    <!-- 1. SECURITY SECTION                                   -->
-    <!-- ===================================================== -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="4dp"
         android:layout_marginBottom="8dp"
-        android:text="SECURITY"
+        android:text="@string/security"
         android:textColor="#6B7280"
         android:textSize="12sp"
         android:textStyle="bold" />
@@ -69,9 +66,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="18dp"
-        app:cardBackgroundColor="#FFFFFF"
         app:cardCornerRadius="16dp"
-        app:cardElevation="2dp">
+        app:cardElevation="8dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -90,7 +86,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="App Lock"
+                    android:text="@string/app_lock"
                     android:textColor="#1E1B4B"
                     android:textSize="16sp"
                     android:textStyle="bold" />
@@ -99,29 +95,28 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Require fingerprint, face, or device PIN on launch"
+                    android:text="@string/app_lock_msg"
                     android:textColor="#6B7280"
                     android:textSize="13sp" />
             </LinearLayout>
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/switchAppLock"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 app:thumbTint="@color/white"
-                app:trackTint="@color/primary" />
+                app:trackTint="@color/switch_track_selector" />
+
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 
-    <!-- ===================================================== -->
-    <!-- 3. PRIVACY & COMPLIANCE SECTION                       -->
-    <!-- ===================================================== -->
+
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="4dp"
         android:layout_marginBottom="8dp"
-        android:text="PRIVACY"
+        android:text="@string/privacy"
         android:textColor="#6B7280"
         android:textSize="12sp"
         android:textStyle="bold" />
@@ -130,9 +125,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="18dp"
-        app:cardBackgroundColor="#FFFFFF"
         app:cardCornerRadius="16dp"
-        app:cardElevation="2dp">
+        app:cardElevation="8dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -155,7 +149,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Privacy Policy"
+                    android:text="@string/privacy_policy"
                     android:textColor="#1E1B4B"
                     android:textSize="15sp"
                     android:textStyle="bold" />
@@ -167,59 +161,16 @@
                     app:tint="#9CA3AF" />
             </LinearLayout>
 
-            <!-- Conditional GDPR Ad Privacy Settings (Visible only in EEA/UK) -->
-            <LinearLayout
-                android:id="@+id/rowAdPrivacy"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:visibility="gone">
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginHorizontal="16dp"
-                    android:background="#F3F4F6" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="54dp"
-                    android:background="?attr/selectableItemBackground"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="16dp">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Ad Privacy Settings"
-                        android:textColor="#1E1B4B"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
-
-                    <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:src="@drawable/round_arrow_forward_24"
-                        app:tint="#9CA3AF" />
-                </LinearLayout>
-            </LinearLayout>
-
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 
-        <!-- ===================================================== -->
-        <!-- 4. SUPPORT & SHARING SECTION                          -->
-        <!-- ===================================================== -->
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="4dp"
             android:layout_marginBottom="8dp"
-            android:text="SUPPORT &amp; SHARING"
+            android:text="@string/support_share"
             android:textColor="#6B7280"
             android:textSize="12sp"
             android:textStyle="bold" />
@@ -228,9 +179,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="24dp"
-            app:cardBackgroundColor="#FFFFFF"
             app:cardCornerRadius="16dp"
-            app:cardElevation="2dp">
+            app:cardElevation="8dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -253,7 +203,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Rate Us on Google Play"
+                        android:text="@string/rate"
                         android:textColor="#1E1B4B"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -287,7 +237,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Share App"
+                        android:text="@string/share_app"
                         android:textColor="#1E1B4B"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -321,7 +271,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Contact Support"
+                        android:text="@string/contact_support"
                         android:textColor="#1E1B4B"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -349,6 +299,6 @@
 
     </LinearLayout>
 
-</ScrollView>
+</androidx.core.widget.NestedScrollView>
 
 </LinearLayout>

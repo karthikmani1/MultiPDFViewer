@@ -5,10 +5,6 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.view.View
-import android.widget.Toast
-import com.google.android.ump.ConsentInformation
-import com.google.android.ump.UserMessagingPlatform
 import com.skm.multipdfviewer.BuildConfig
 import com.skm.multipdfviewer.R
 import com.skm.multipdfviewer.databinding.ActivitySettingsBinding
@@ -21,7 +17,7 @@ class SettingsActivity : BaseActivity() {
 
     companion object {
         private const val PRIVACY_POLICY_URL = "https://theandroidcodings.blogspot.com/2026/11/privacy-policy-for-multi-pdf-viewer.html"
-        private const val SUPPORT_EMAIL = "karthikmani@gmail.com"
+        private const val SUPPORT_EMAIL = "skmappssupport@gmail.com"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -56,20 +52,6 @@ class SettingsActivity : BaseActivity() {
             openUrl(PRIVACY_POLICY_URL)
         }
 
-        val consentInfo = UserMessagingPlatform.getConsentInformation(this)
-        val isPrivacyOptionsRequired =
-            consentInfo.privacyOptionsRequirementStatus ==
-                    ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED
-
-        binding.rowAdPrivacy.visibility = if (isPrivacyOptionsRequired) View.VISIBLE else View.GONE
-
-        binding.rowAdPrivacy.setOnClickListener {
-            UserMessagingPlatform.showPrivacyOptionsForm(this) { formError ->
-                if (formError != null) {
-                    Toast.makeText(this, formError.message, Toast.LENGTH_SHORT).show()
-                }
-            }
-        }
     }
 
     private fun setupSupportSection() {
@@ -93,7 +75,7 @@ class SettingsActivity : BaseActivity() {
                 putExtra(Intent.EXTRA_TEXT, shareText)
             }
             startActivity(Intent.createChooser(sendIntent,
-                resources.getString(R.string.share_app)))
+                resources.getString(R.string.share_app_via)))
         }
 
         binding.rowContactSupport.setOnClickListener {

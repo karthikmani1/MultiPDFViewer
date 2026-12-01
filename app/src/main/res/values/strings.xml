@@ -45,8 +45,18 @@
 
     <string name="app_version_format">Version %1$s</string>
     <string name="auth_info_err">Please set up a screen lock (PIN, pattern, or fingerprint) in phone Settings first.</string>
-    <string name="share_app">Share App via</string>
+    <string name="share_app_via">Share App via</string>
     <string name="no_mail">No email app found on this device.</string>
     <string name="no_url">Unable to open link.</string>
+    <string name="settings">Settings</string>
+    <string name="security">SECURITY</string>
+    <string name="app_lock">App Lock</string>
+    <string name="app_lock_msg">Require fingerprint, face, or device PIN/PATTERN on launch</string>
+    <string name="privacy">PRIVACY</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="support_share">SUPPORT &amp; SHARING</string>
+    <string name="rate">Rate Us on Google Play</string>
+    <string name="share_app">Share App</string>
+    <string name="contact_support">Contact Support</string>
 
 </resources>
